@@ -79,6 +79,15 @@ private fun SkiErAppRoot(viewModel: MapViewModel = viewModel()) {
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { grants ->
         hasLocationPermission = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true
+        if (hasLocationPermission) {
+            viewModel.startPassiveGpsIfPermitted()
+        }
+    }
+
+    LaunchedEffect(hasLocationPermission) {
+        if (hasLocationPermission) {
+            viewModel.startPassiveGpsIfPermitted()
+        }
     }
 
     val requestPermissions = {
@@ -123,7 +132,10 @@ private fun SkiErAppRoot(viewModel: MapViewModel = viewModel()) {
                     hasLocationPermission = hasLocationPermission,
                     onRequestLocationPermission = requestPermissions
                 )
-                1 -> ResortStatusScreen(viewModel = viewModel)
+                1 -> ResortStatusScreen(
+                    viewModel = viewModel,
+                    onJumpToMap = { selectedTab = 0 }
+                )
                 else -> SessionHistoryScreen(
                     viewModel = viewModel,
                     installedVersion = updateManager.installedVersionName,

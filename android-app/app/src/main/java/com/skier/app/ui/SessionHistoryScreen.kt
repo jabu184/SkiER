@@ -96,7 +96,7 @@ fun SessionHistoryScreen(
 
         if (sessions.isEmpty()) {
             Text(
-                text = "No recorded sessions yet. Start GPS tracking or tap the Mountain button on the Map tab to run the Val Thorens Demo Simulator.",
+                text = "No recorded sessions yet. Start GPS tracking from the Map tab or your Wear OS watch.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {

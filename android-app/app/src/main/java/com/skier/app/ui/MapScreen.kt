@@ -24,11 +24,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.AltRoute
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.GpsFixed
 import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Layers
@@ -38,12 +41,12 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Terrain
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -79,8 +82,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.skier.app.routing.FacilityLiveStatus
+import com.skier.app.routing.HomeLocation
 import com.skier.app.routing.PisteDifficulty
 import com.skier.app.routing.ResortLandmark
+import com.skier.app.routing.ResortStatusRepository
 import com.skier.app.routing.RouteResult
 import com.skier.app.tracking.LiveTrackingState
 import com.skier.app.tracking.TrackingService
@@ -141,6 +147,7 @@ import kotlin.math.roundToInt
 private const val SOURCE_RESORT = "val-thorens-source"
 private const val SOURCE_ROUTE = "active-route-source"
 private const val SOURCE_USER = "user-location-source"
+private const val SOURCE_HOME = "home-location-source"
 
 private const val LAYER_TOPO = "topo-base-layer"
 private const val LAYER_PISTES_CASING = "pistes-casing-layer"
@@ -152,6 +159,8 @@ private const val LAYER_LIFT_LABELS = "lifts-label-layer"
 private const val LAYER_POI_LABELS = "pois-label-layer"
 private const val LAYER_ROUTE_CASING = "active-route-casing-layer"
 private const val LAYER_ROUTE = "active-route-layer"
+private const val LAYER_HOME_PIN = "home-pin-layer"
+private const val LAYER_HOME_LABEL = "home-label-layer"
 private const val LAYER_USER_HALO = "user-location-halo-layer"
 private const val LAYER_USER = "user-location-layer"
 
@@ -205,21 +214,29 @@ fun MapScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val tracking by viewModel.trackingState.collectAsStateWithLifecycle()
-    val isSimulating by viewModel.isDemoSimulating.collectAsStateWithLifecycle()
+    val homeLocation by viewModel.homeLocation.collectAsStateWithLifecycle()
+    val facilities by viewModel.facilities.collectAsStateWithLifecycle()
+    val statusMeta by viewModel.statusMeta.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     var showRouteSheet by remember { mutableStateOf(false) }
     var showLayerSheet by remember { mutableStateOf(false) }
     var showSearchSheet by remember { mutableStateOf(false) }
+    var showHomePickerSheet by remember { mutableStateOf(false) }
     var showSosDialog by remember { mutableStateOf(false) }
 
+    val openLiftsCount = remember(facilities) { facilities.count { it.type == "LIFT" && it.isOpen } }
+    val closedLiftsCount = remember(facilities) { facilities.count { it.type == "LIFT" && !it.isOpen } }
+    val closedPistesCount = remember(facilities) { facilities.count { it.type == "PISTE" && !it.isOpen } }
+
     Box(modifier = Modifier.fillMaxSize()) {
-        // 1. Offline-ready MapLibre Native view with tap-to-inspect, status colors, labels & POIs
+        // 1. Offline-ready MapLibre Native view with live status colors, GPS puck, Home pin & tap inspection
         ValThorensMapView(
             statusGeoJson = uiState.statusGeoJson,
             layerConfig = uiState.layerConfig,
             activeRoute = uiState.activeRoute,
             tracking = tracking,
+            homeLocation = homeLocation,
             cameraFocus = uiState.cameraFocus,
             onFeatureTapped = { name, type, diff, liftType, poiType, len, ele, lat, lon ->
                 viewModel.inspectMapFeature(name, type, diff, liftType, poiType, len, ele, lat, lon)
@@ -227,13 +244,13 @@ fun MapScreen(
             modifier = Modifier.fillMaxSize()
         )
 
-        // 2. Top overlay: Active Turn-by-Turn Cue OR Quick Resort Search + Quick Filter Pills
+        // 2. Top overlay: Active Turn-by-Turn Cue OR Quick Resort Search + Filter Chips + GPS/Status Indicators
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             val cue = uiState.currentCue
             if (cue != null) {
@@ -274,9 +291,32 @@ fun MapScreen(
                 onTogglePois = { viewModel.updateLayerConfig { it.copy(showPois = !it.showPois) } },
                 onSelectMaxDifficulty = viewModel::setMaxDifficulty
             )
+
+            // Live GPS acquisition banner ("Waiting for GPS...") + Live Status legend pill
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.horizontalScroll(rememberScrollState())
+            ) {
+                GpsStatusPill(
+                    hasPermission = hasLocationPermission,
+                    hasGpsFix = tracking.hasGpsFix,
+                    onRequestPermission = onRequestLocationPermission,
+                    onCenterGps = { viewModel.centerCameraOnUser() }
+                )
+
+                if (uiState.layerConfig.showStatusColors) {
+                    LiveStatusLegendPill(
+                        openLifts = openLiftsCount,
+                        closedLifts = closedLiftsCount,
+                        closedPistes = closedPistesCount,
+                        sourceLabel = statusMeta.sourceLabel
+                    )
+                }
+            }
         }
 
-        // 3. Right-side floating alpine controls (Layers, Demo Replay, Center, SOS, Route Planner)
+        // 3. Right-side floating alpine controls (Layers, Return Home, Center GPS, SOS, Route Planner)
         Column(
             modifier = Modifier
                 .align(Alignment.CenterEnd)
@@ -292,23 +332,31 @@ fun MapScreen(
                 Icon(Icons.Default.Layers, contentDescription = "Map Layers & Filters")
             }
 
+            // Return to Home button (routes straight back to saved Home lift/POI, or opens Home picker)
             SmallFloatingActionButton(
-                onClick = { viewModel.toggleDemoSimulation() },
-                containerColor = if (isSimulating) Color(0xFF15803D) else Color(0xEE141F33),
+                onClick = {
+                    if (!viewModel.navigateReturnHome()) {
+                        showHomePickerSheet = true
+                    }
+                },
+                containerColor = if (homeLocation != null) Color(0xFFD97706) else Color(0xEE141F33),
                 contentColor = Color.White
             ) {
-                Icon(
-                    imageVector = if (isSimulating) Icons.Default.Stop else Icons.Default.Terrain,
-                    contentDescription = if (isSimulating) "Stop Demo Ski Run" else "Simulate Val Thorens Run"
-                )
+                Icon(Icons.Default.Home, contentDescription = "Return to Home")
             }
 
             SmallFloatingActionButton(
-                onClick = { viewModel.centerCameraOnUser() },
+                onClick = {
+                    if (!hasLocationPermission) {
+                        onRequestLocationPermission()
+                    } else {
+                        viewModel.centerCameraOnUser()
+                    }
+                },
                 containerColor = Color(0xEE141F33),
-                contentColor = Color.White
+                contentColor = if (tracking.hasGpsFix) GlacierCyan else Color.White
             ) {
-                Icon(Icons.Default.MyLocation, contentDescription = "Center on Skier")
+                Icon(Icons.Default.MyLocation, contentDescription = "Center on GPS Location")
             }
 
             SmallFloatingActionButton(
@@ -337,7 +385,7 @@ fun MapScreen(
         ) {
             TelemetryHudCard(
                 tracking = tracking,
-                isSimulating = isSimulating,
+                homeLocation = homeLocation,
                 onStart = {
                     if (!hasLocationPermission) {
                         onRequestLocationPermission()
@@ -354,29 +402,23 @@ fun MapScreen(
                     TrackingService.sendCommand(context, action)
                 },
                 onStop = {
-                    if (isSimulating) {
-                        viewModel.toggleDemoSimulation()
-                    } else {
-                        TrackingService.sendCommand(context, TrackingService.ACTION_STOP)
-                    }
+                    TrackingService.sendCommand(context, TrackingService.ACTION_STOP)
                 }
             )
         }
     }
 
-    // Feature Inspector Sheet (when tapping any piste, lift, peak, station, or mountain chalet)
+    // Feature Inspector Sheet (tap any piste, lift, peak, station, or chalet on the map)
     uiState.inspectedFeature?.let { inspected ->
+        val isCurrentHome = homeLocation?.name.equals(inspected.name, ignoreCase = true)
         ModalBottomSheet(onDismissRequest = { viewModel.dismissInspector() }) {
             FeatureInspectorSheet(
                 feature = inspected,
                 hasGpsFix = tracking.hasGpsFix,
+                isHome = isCurrentHome,
                 onNavigateHere = { useGps -> viewModel.navigateToInspected(useGps) },
                 onSetAsStart = { viewModel.setInspectedAsStart() },
-                onToggleOpenClosed = {
-                    if (inspected.edgeType in listOf("PISTE", "LIFT")) {
-                        viewModel.toggleFacilityStatus(inspected.name, inspected.edgeType)
-                    }
-                }
+                onSetAsHome = { viewModel.setInspectedAsHome() }
             )
         }
     }
@@ -386,8 +428,14 @@ fun MapScreen(
         ModalBottomSheet(onDismissRequest = { showLayerSheet = false }) {
             MapLayersFilterSheet(
                 config = uiState.layerConfig,
+                homeLocation = homeLocation,
                 onUpdate = viewModel::updateLayerConfig,
-                onToggleDifficulty = viewModel::toggleDifficultyVisibility
+                onToggleDifficulty = viewModel::toggleDifficultyVisibility,
+                onChangeHome = {
+                    showLayerSheet = false
+                    showHomePickerSheet = true
+                },
+                onClearHome = { viewModel.clearHomeLocation() }
             )
         }
     }
@@ -396,10 +444,25 @@ fun MapScreen(
     if (showSearchSheet) {
         ModalBottomSheet(onDismissRequest = { showSearchSheet = false }) {
             ResortSearchSheet(
+                title = "Explore Val Thorens / Orelle",
                 features = uiState.searchableFeatures,
                 onPick = { item ->
                     viewModel.selectSearchFeature(item)
                     showSearchSheet = false
+                }
+            )
+        }
+    }
+
+    // Choose Home Lift / POI Sheet (shown when tapping Return Home with no Home saved yet)
+    if (showHomePickerSheet) {
+        ModalBottomSheet(onDismissRequest = { showHomePickerSheet = false }) {
+            ResortSearchSheet(
+                title = "Set Home Base (Lift or POI)",
+                features = uiState.searchableFeatures,
+                onPick = { item ->
+                    viewModel.setSearchFeatureAsHome(item)
+                    showHomePickerSheet = false
                 }
             )
         }
@@ -425,7 +488,7 @@ fun MapScreen(
 
     // Offline Ski Patrol SOS Dialog
     if (showSosDialog) {
-        val sos = remember(tracking.lat, tracking.lon, tracking.elevationM) {
+        val sos = remember(tracking.lat, tracking.lon, tracking.elevationM, tracking.hasGpsFix) {
             viewModel.resolveSosInfo()
         }
         SkiPatrolSosDialog(
@@ -440,11 +503,101 @@ fun MapScreen(
 }
 
 @Composable
+private fun GpsStatusPill(
+    hasPermission: Boolean,
+    hasGpsFix: Boolean,
+    onRequestPermission: () -> Unit,
+    onCenterGps: () -> Unit
+) {
+    when {
+        !hasPermission -> {
+            Surface(
+                color = Color(0xE6B45309),
+                shape = RoundedCornerShape(50),
+                modifier = Modifier.clickable(onClick = onRequestPermission)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Icon(Icons.Default.GpsFixed, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Tap to enable GPS", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        !hasGpsFix -> {
+            Surface(
+                color = Color(0xE60F172A),
+                shape = RoundedCornerShape(50)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    CircularProgressIndicator(
+                        color = GlacierCyan,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("Waiting for GPS...", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+        else -> {
+            Surface(
+                color = Color(0xE615803D),
+                shape = RoundedCornerShape(50),
+                modifier = Modifier.clickable(onClick = onCenterGps)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Icon(Icons.Default.GpsFixed, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp))
+                    Spacer(Modifier.width(5.dp))
+                    Text("GPS Live", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveStatusLegendPill(
+    openLifts: Int,
+    closedLifts: Int,
+    closedPistes: Int,
+    sourceLabel: String
+) {
+    Surface(
+        color = Color(0xE60B1320),
+        shape = RoundedCornerShape(50)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+        ) {
+            Box(Modifier.size(8.dp).background(Color(0xFF16A34A), CircleShape))
+            Text("$openLifts lifts open", color = Color.White, style = MaterialTheme.typography.labelSmall)
+            Box(Modifier.size(8.dp).background(Color(0xFFDC2626), CircleShape))
+            Text("${closedLifts}L / ${closedPistes}P closed", color = Color(0xFFFCA5A5), style = MaterialTheme.typography.labelSmall)
+            if (sourceLabel.startsWith("Live")) {
+                Text("• LIVE", color = Color(0xFF22C55E), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+    }
+}
+
+@Composable
 private fun ValThorensMapView(
     statusGeoJson: String?,
     layerConfig: MapLayerConfig,
     activeRoute: RouteResult?,
     tracking: LiveTrackingState,
+    homeLocation: HomeLocation?,
     cameraFocus: CameraFocusRequest?,
     onFeatureTapped: (
         name: String,
@@ -483,7 +636,7 @@ private fun ValThorensMapView(
         }
     }
 
-    // Keep resort GeoJSON synced with live OPEN/CLOSED statuses
+    // Keep resort GeoJSON synced with live OPEN/CLOSED/FORECAST statuses
     LaunchedEffect(statusGeoJson, styleReady) {
         if (!styleReady || statusGeoJson == null) return@LaunchedEffect
         val style = mapRef?.style ?: return@LaunchedEffect
@@ -510,12 +663,32 @@ private fun ValThorensMapView(
         }
     }
 
-    // Update user / simulated skier marker
-    LaunchedEffect(tracking.lat, tracking.lon, styleReady) {
+    // Update Home pin marker
+    LaunchedEffect(homeLocation, styleReady) {
         if (!styleReady) return@LaunchedEffect
         val style = mapRef?.style ?: return@LaunchedEffect
-        val userSource = style.getSourceAs<GeoJsonSource>(SOURCE_USER) ?: return@LaunchedEffect
-        userSource.setGeoJson(Feature.fromGeometry(Point.fromLngLat(tracking.lon, tracking.lat)))
+        val homeSource = style.getSourceAs<GeoJsonSource>(SOURCE_HOME) ?: return@LaunchedEffect
+        if (homeLocation == null) {
+            homeSource.setGeoJson(FeatureCollection.fromFeatures(emptyArray()))
+        } else {
+            val feat = Feature.fromGeometry(Point.fromLngLat(homeLocation.lon, homeLocation.lat)).apply {
+                addStringProperty("label", "HOME: ${homeLocation.name}")
+            }
+            homeSource.setGeoJson(feat)
+        }
+    }
+
+    // Only show real GPS puck when a genuine GPS fix is present
+    LaunchedEffect(tracking.lat, tracking.lon, tracking.hasGpsFix, styleReady) {
+        if (!styleReady) return@LaunchedEffect
+        val style = mapRef?.style ?: return@LaunchedEffect
+        val vis = if (tracking.hasGpsFix) Property.VISIBLE else Property.NONE
+        style.getLayer(LAYER_USER)?.setProperties(visibility(vis))
+        style.getLayer(LAYER_USER_HALO)?.setProperties(visibility(vis))
+        if (tracking.hasGpsFix) {
+            style.getSourceAs<GeoJsonSource>(SOURCE_USER)
+                ?.setGeoJson(Feature.fromGeometry(Point.fromLngLat(tracking.lon, tracking.lat)))
+        }
     }
 
     // Smooth camera focus when picking search result / route / recenter
@@ -609,17 +782,18 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
     val geoJson = initialGeoJson ?: """{"type":"FeatureCollection","features":[]}"""
     style.addSource(GeoJsonSource(SOURCE_RESORT, geoJson))
     style.addSource(GeoJsonSource(SOURCE_ROUTE, FeatureCollection.fromFeatures(emptyArray())))
-    style.addSource(GeoJsonSource(SOURCE_USER, Feature.fromGeometry(Point.fromLngLat(6.5800, 45.2979))))
+    style.addSource(GeoJsonSource(SOURCE_HOME, FeatureCollection.fromFeatures(emptyArray())))
+    style.addSource(GeoJsonSource(SOURCE_USER, FeatureCollection.fromFeatures(emptyArray())))
 
-    // White halo casing beneath pistes (Slopes / alpine trail map style)
+    // White (or red for CLOSED) halo casing beneath pistes
     val pisteCasing = LineLayer(LAYER_PISTES_CASING, SOURCE_RESORT).apply {
         setFilter(eq(get("edge_type"), literal("PISTE")))
         setProperties(
             lineCap(Property.LINE_CAP_ROUND),
             lineJoin(Property.LINE_JOIN_ROUND),
-            lineWidth(5.4f),
+            lineWidth(5.8f),
             lineColor("#FFFFFF"),
-            lineOpacity(0.82f)
+            lineOpacity(0.88f)
         )
     }
 
@@ -635,19 +809,19 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
         )
     }
 
-    // Dashed ski lifts
+    // Dashed ski lifts (emerald green = OPEN, crimson red = CLOSED, amber = FORECAST when Status ON)
     val liftLayer = LineLayer(LAYER_LIFTS, SOURCE_RESORT).apply {
         setFilter(eq(get("edge_type"), literal("LIFT")))
         setProperties(
             lineCap(Property.LINE_CAP_BUTT),
             lineJoin(Property.LINE_JOIN_MITER),
-            lineWidth(2.6f),
+            lineWidth(3.2f),
             lineColor("#1E293B"),
-            lineDasharray(arrayOf(2.5f, 1.5f))
+            lineDasharray(arrayOf(2.5f, 1.4f))
         )
     }
 
-    // Alpine POIs (peaks, lift stations, mountain restaurants/chalets)
+    // Alpine POIs (peaks, lift stations inheriting lift status, mountain restaurants/chalets)
     val poiLayer = CircleLayer(LAYER_POIS, SOURCE_RESORT).apply {
         setFilter(
             any(
@@ -657,18 +831,10 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
             )
         )
         setProperties(
-            circleRadius(5.5f),
-            circleStrokeWidth(1.8f),
+            circleRadius(5.8f),
+            circleStrokeWidth(2.0f),
             circleStrokeColor("#FFFFFF"),
-            circleColor(
-                match(
-                    get("edge_type"),
-                    literal("#F59E0B"),
-                    stop("PEAK", "#7C3AED"),
-                    stop("STATION", "#0F172A"),
-                    stop("AMENITY", "#EA580C")
-                )
-            )
+            circleColor("#0F172A")
         )
     }
 
@@ -693,7 +859,7 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
             symbolPlacement(Property.SYMBOL_PLACEMENT_LINE),
             textField(get("label")),
             textFont(arrayOf("Noto Sans Regular")),
-            textSize(10.5f),
+            textSize(10.8f),
             textColor("#1E3A8A"),
             textHaloColor("#FFFFFF"),
             textHaloWidth(1.6f)
@@ -714,7 +880,7 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
             textFont(arrayOf("Noto Sans Regular")),
             textSize(10.5f),
             textAnchor(Property.TEXT_ANCHOR_TOP),
-            textOffset(arrayOf(0f, 0.8f)),
+            textOffset(arrayOf(0f, 0.85f)),
             textColor("#1E293B"),
             textHaloColor("#FFFFFF"),
             textHaloWidth(1.6f)
@@ -742,20 +908,45 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
         )
     }
 
-    // Live skier location marker with translucent halo
+    // Saved Home Base pin (gold circle + bold label)
+    val homePin = CircleLayer(LAYER_HOME_PIN, SOURCE_HOME).apply {
+        setProperties(
+            circleRadius(9.0f),
+            circleColor("#F59E0B"),
+            circleStrokeWidth(3.0f),
+            circleStrokeColor("#FFFFFF")
+        )
+    }
+
+    val homeLabel = SymbolLayer(LAYER_HOME_LABEL, SOURCE_HOME).apply {
+        setProperties(
+            textField(get("label")),
+            textFont(arrayOf("Noto Sans Regular")),
+            textSize(11.5f),
+            textAnchor(Property.TEXT_ANCHOR_BOTTOM),
+            textOffset(arrayOf(0f, -1.0f)),
+            textColor("#92400E"),
+            textHaloColor("#FFFFFF"),
+            textHaloWidth(2.0f)
+        )
+    }
+
+    // Live GPS skier puck (hidden until hasGpsFix == true)
     val userHalo = CircleLayer(LAYER_USER_HALO, SOURCE_USER).apply {
         setProperties(
-            circleRadius(14f),
-            circleColor("#FF6B35"),
+            visibility(Property.NONE),
+            circleRadius(16f),
+            circleColor("#2563EB"),
             circleOpacity(0.28f)
         )
     }
 
     val userLayer = CircleLayer(LAYER_USER, SOURCE_USER).apply {
         setProperties(
-            circleRadius(7.5f),
-            circleColor("#FF6B35"),
-            circleStrokeWidth(2.5f),
+            visibility(Property.NONE),
+            circleRadius(8f),
+            circleColor("#2563EB"),
+            circleStrokeWidth(2.8f),
             circleStrokeColor("#FFFFFF")
         )
     }
@@ -769,6 +960,8 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
     style.addLayer(poiLabels)
     style.addLayer(routeCasing)
     style.addLayer(routeLayer)
+    style.addLayer(homePin)
+    style.addLayer(homeLabel)
     style.addLayer(userHalo)
     style.addLayer(userLayer)
 }
@@ -778,7 +971,6 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
         visibility(if (cfg.showTopoBase) Property.VISIBLE else Property.NONE)
     )
 
-    // Build dynamic piste filter (difficulty visibility + optional hideClosed)
     val diffConditions = cfg.visibleDifficulties.map { diff ->
         val osmName = when (diff) {
             PisteDifficulty.NOVICE -> "novice"
@@ -803,7 +995,26 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
         )
     }
 
-    (style.getLayer(LAYER_PISTES_CASING) as? LineLayer)?.setFilter(pisteFilter)
+    // Piste casing highlights CLOSED runs with a distinct red outline when Status mode is ON
+    (style.getLayer(LAYER_PISTES_CASING) as? LineLayer)?.apply {
+        setFilter(pisteFilter)
+        setProperties(
+            lineColor(
+                if (cfg.showStatusColors) {
+                    switchCase(
+                        eq(get("status"), literal("CLOSED")),
+                        literal("#EF4444"),
+                        eq(get("status"), literal("FORECAST")),
+                        literal("#F59E0B"),
+                        literal("#FFFFFF")
+                    )
+                } else {
+                    literal("#FFFFFF")
+                }
+            )
+        )
+    }
+
     (style.getLayer(LAYER_PISTES) as? LineLayer)?.apply {
         setFilter(pisteFilter)
         if (cfg.showStatusColors) {
@@ -818,7 +1029,7 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
                 lineOpacity(
                     switchCase(
                         eq(get("status"), literal("CLOSED")),
-                        literal(0.45f),
+                        literal(0.55f),
                         literal(0.95f)
                     )
                 )
@@ -831,7 +1042,7 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
         }
     }
 
-    // Lifts filter + status coloring
+    // Lifts: emerald green = OPEN, crimson red = CLOSED, amber = FORECAST when Status mode is ON
     val liftFilter = if (cfg.hideClosed) {
         all(eq(get("edge_type"), literal("LIFT")), neq(get("status"), literal("CLOSED")))
     } else {
@@ -841,12 +1052,27 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
         setFilter(liftFilter)
         setProperties(
             visibility(if (cfg.showLifts) Property.VISIBLE else Property.NONE),
-            lineColor(
+            lineWidth(
                 if (cfg.showStatusColors) {
                     switchCase(
                         eq(get("status"), literal("CLOSED")),
+                        literal(3.8f),
+                        literal(3.2f)
+                    )
+                } else {
+                    literal(2.6f)
+                }
+            ),
+            lineColor(
+                if (cfg.showStatusColors) {
+                    switchCase(
+                        eq(get("status"), literal("OPEN")),
+                        literal("#16A34A"),
+                        eq(get("status"), literal("CLOSED")),
                         literal("#DC2626"),
-                        literal("#1E293B")
+                        eq(get("status"), literal("FORECAST")),
+                        literal("#F59E0B"),
+                        literal("#334155")
                     )
                 } else {
                     literal("#1E293B")
@@ -855,12 +1081,38 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
         )
     }
 
-    // POIs visibility
-    style.getLayer(LAYER_POIS)?.setProperties(
-        visibility(if (cfg.showPois) Property.VISIBLE else Property.NONE)
-    )
+    // POIs: lift stations also color green/red/amber by live lift status when Status mode is ON
+    (style.getLayer(LAYER_POIS) as? CircleLayer)?.apply {
+        setProperties(
+            visibility(if (cfg.showPois) Property.VISIBLE else Property.NONE),
+            circleColor(
+                if (cfg.showStatusColors) {
+                    switchCase(
+                        all(eq(get("edge_type"), literal("STATION")), eq(get("status"), literal("OPEN"))),
+                        literal("#16A34A"),
+                        all(eq(get("edge_type"), literal("STATION")), eq(get("status"), literal("CLOSED"))),
+                        literal("#DC2626"),
+                        all(eq(get("edge_type"), literal("STATION")), eq(get("status"), literal("FORECAST"))),
+                        literal("#F59E0B"),
+                        eq(get("edge_type"), literal("PEAK")),
+                        literal("#7C3AED"),
+                        eq(get("edge_type"), literal("AMENITY")),
+                        literal("#EA580C"),
+                        literal("#0F172A")
+                    )
+                } else {
+                    match(
+                        get("edge_type"),
+                        literal("#F59E0B"),
+                        stop("PEAK", "#7C3AED"),
+                        stop("STATION", "#0F172A"),
+                        stop("AMENITY", "#EA580C")
+                    )
+                }
+            )
+        )
+    }
 
-    // Labels visibility
     style.getLayer(LAYER_PISTE_LABELS)?.apply {
         (this as? SymbolLayer)?.setFilter(pisteFilter)
         setProperties(visibility(if (cfg.showLabels) Property.VISIBLE else Property.NONE))
@@ -1022,9 +1274,10 @@ private fun NavigationCueBanner(
 private fun FeatureInspectorSheet(
     feature: InspectedFeature,
     hasGpsFix: Boolean,
+    isHome: Boolean,
     onNavigateHere: (useGpsStart: Boolean) -> Unit,
     onSetAsStart: () -> Unit,
-    onToggleOpenClosed: () -> Unit
+    onSetAsHome: () -> Unit
 ) {
     val badgeColor = when (feature.difficulty?.lowercase()) {
         "novice" -> PisteGreen
@@ -1033,6 +1286,18 @@ private fun FeatureInspectorSheet(
         "advanced", "expert" -> PisteBlack
         else -> if (feature.edgeType == "LIFT") Color(0xFF334155) else Color(0xFF7C3AED)
     }
+    val statusBg = when (feature.status) {
+        FacilityLiveStatus.OPEN -> Color(0xFF15803D)
+        FacilityLiveStatus.FORECAST -> Color(0xFFD97706)
+        FacilityLiveStatus.CLOSED -> Color(0xFFB91C1C)
+    }
+    val minsToClose = remember(feature.closeTime, feature.status) {
+        if (feature.status == FacilityLiveStatus.OPEN) {
+            ResortStatusRepository.minutesUntilClose(feature.closeTime)
+        } else {
+            null
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -1040,43 +1305,70 @@ private fun FeatureInspectorSheet(
             .padding(horizontal = 18.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = feature.name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.height(4.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Surface(color = badgeColor, shape = RoundedCornerShape(6.dp)) {
-                        val tag = feature.difficulty?.uppercase()
-                            ?: feature.liftType?.replace("_", " ")?.uppercase()
-                            ?: feature.poiType?.replace("_", " ")?.uppercase()
-                            ?: feature.edgeType
+        Column {
+            Text(
+                text = feature.name,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(4.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(color = badgeColor, shape = RoundedCornerShape(6.dp)) {
+                    val tag = feature.difficulty?.uppercase()
+                        ?: feature.liftType?.replace("_", " ")?.uppercase()
+                        ?: feature.poiType?.replace("_", " ")?.uppercase()
+                        ?: feature.edgeType
+                    Text(
+                        text = tag,
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
+                }
+                if (feature.edgeType in listOf("PISTE", "LIFT", "STATION")) {
+                    Surface(color = statusBg, shape = RoundedCornerShape(6.dp)) {
                         Text(
-                            text = tag,
+                            text = feature.status.name,
                             color = Color.White,
                             style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
-                    if (feature.edgeType in listOf("PISTE", "LIFT")) {
-                        Surface(
-                            color = if (feature.isOpen) Color(0xFF15803D) else Color(0xFFB91C1C),
-                            shape = RoundedCornerShape(6.dp)
-                        ) {
-                            Text(
-                                text = if (feature.isOpen) "OPEN" else "CLOSED",
-                                color = Color.White,
-                                style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
+                }
+                if (isHome) {
+                    Surface(color = Color(0xFFD97706), shape = RoundedCornerShape(6.dp)) {
+                        Text(
+                            text = "HOME BASE",
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        if (feature.edgeType in listOf("PISTE", "LIFT", "STATION")) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(Icons.Default.AccessTime, contentDescription = null, tint = GlacierCyan, modifier = Modifier.size(16.dp))
+                Text(
+                    text = "Hours: ${feature.openingHours}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                if (minsToClose != null && minsToClose <= 60) {
+                    Surface(color = Color(0xFFD97706), shape = RoundedCornerShape(6.dp)) {
+                        Text(
+                            text = "Closes in ${minsToClose}m",
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
                     }
                 }
             }
@@ -1085,7 +1377,7 @@ private fun FeatureInspectorSheet(
         val detailParts = buildList {
             if (feature.lengthM > 10.0) add("Length: ${feature.lengthM.roundToInt()}m")
             feature.eleM?.let { add("Elev: ${it.roundToInt()}m") }
-            if (feature.edgeType in listOf("PISTE", "LIFT")) add("Hours: ${feature.openingHours}")
+            if (feature.queueMinutes != null) add("Wait: ${feature.queueMinutes} min")
         }
         if (detailParts.isNotEmpty()) {
             Text(
@@ -1126,17 +1418,15 @@ private fun FeatureInspectorSheet(
             }
         }
 
-        if (feature.edgeType in listOf("PISTE", "LIFT")) {
-            OutlinedButton(
-                onClick = onToggleOpenClosed,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp)
-            ) {
-                Text(if (feature.isOpen) "Simulate Closure (Mark CLOSED)" else "Re-open (Mark OPEN)")
-            }
-        } else {
-            Spacer(Modifier.height(14.dp))
+        OutlinedButton(
+            onClick = onSetAsHome,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
+        ) {
+            Icon(Icons.Default.Home, contentDescription = null, tint = Color(0xFFF59E0B))
+            Spacer(Modifier.width(6.dp))
+            Text(if (isHome) "Saved as Home Base" else "Set as Home (Return Home Target)")
         }
     }
 }
@@ -1144,8 +1434,11 @@ private fun FeatureInspectorSheet(
 @Composable
 private fun MapLayersFilterSheet(
     config: MapLayerConfig,
+    homeLocation: HomeLocation?,
     onUpdate: ((MapLayerConfig) -> MapLayerConfig) -> Unit,
-    onToggleDifficulty: (PisteDifficulty) -> Unit
+    onToggleDifficulty: (PisteDifficulty) -> Unit,
+    onChangeHome: () -> Unit,
+    onClearHome: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -1158,7 +1451,7 @@ private fun MapLayersFilterSheet(
         LayerToggleRow("Piste & Lift Names", config.showLabels) { checked ->
             onUpdate { it.copy(showLabels = checked) }
         }
-        LayerToggleRow("Live Status Overlay (Dim Closed)", config.showStatusColors) { checked ->
+        LayerToggleRow("Live Status Indicators (Green/Red)", config.showStatusColors) { checked ->
             onUpdate { it.copy(showStatusColors = checked) }
         }
         LayerToggleRow("Hide Closed Runs & Lifts", config.hideClosed) { checked ->
@@ -1172,6 +1465,27 @@ private fun MapLayersFilterSheet(
         }
         LayerToggleRow("Alpine Topo Contours (Online)", config.showTopoBase) { checked ->
             onUpdate { it.copy(showTopoBase = checked) }
+        }
+
+        HorizontalDivider()
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Home Base", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(
+                    text = homeLocation?.name ?: "Not set (tap Return Home or any lift/POI)",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            TextButton(onClick = onChangeHome) { Text(if (homeLocation != null) "Change" else "Set") }
+            if (homeLocation != null) {
+                TextButton(onClick = onClearHome) { Text("Clear", color = Color(0xFFEF4444)) }
+            }
         }
 
         HorizontalDivider()
@@ -1221,6 +1535,7 @@ private fun LayerToggleRow(label: String, checked: Boolean, onCheckedChange: (Bo
 
 @Composable
 private fun ResortSearchSheet(
+    title: String,
     features: List<SearchableFeature>,
     onPick: (SearchableFeature) -> Unit
 ) {
@@ -1241,7 +1556,7 @@ private fun ResortSearchSheet(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text("Explore Val Thorens / Orelle", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
@@ -1253,7 +1568,7 @@ private fun ResortSearchSheet(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            listOf("ALL", "PISTE", "LIFT", "PEAK", "AMENITY").forEach { t ->
+            listOf("ALL", "LIFT", "PISTE", "STATION", "PEAK", "AMENITY").forEach { t ->
                 FilterChip(
                     selected = typeFilter == t,
                     onClick = { typeFilter = t },
@@ -1310,13 +1625,17 @@ private fun SkiPatrolSosDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Share these offline coordinates with rescue:", style = MaterialTheme.typography.bodySmall)
-                Text(
-                    text = "GPS: ${String.format("%.5f", sos.lat)}, ${String.format("%.5f", sos.lon)}",
-                    fontWeight = FontWeight.Bold,
-                    color = GlacierCyan
-                )
-                Text("Altitude: ${sos.elevationM.roundToInt()} m", fontWeight = FontWeight.SemiBold)
-                Text("Nearest: ${sos.nearestReference} (~${sos.distanceToReferenceM}m)")
+                if (sos.hasGpsFix) {
+                    Text(
+                        text = "GPS: ${String.format("%.5f", sos.lat)}, ${String.format("%.5f", sos.lon)}",
+                        fontWeight = FontWeight.Bold,
+                        color = GlacierCyan
+                    )
+                    Text("Altitude: ${sos.elevationM.roundToInt()} m", fontWeight = FontWeight.SemiBold)
+                    Text("Nearest: ${sos.nearestReference} (~${sos.distanceToReferenceM}m)")
+                } else {
+                    Text("Waiting for GPS lock...", fontWeight = FontWeight.Bold, color = Color(0xFFF59E0B))
+                }
                 Spacer(Modifier.height(6.dp))
                 Button(
                     onClick = { onCallNumber("+33479000180") },
@@ -1346,7 +1665,7 @@ private fun SkiPatrolSosDialog(
 @Composable
 private fun TelemetryHudCard(
     tracking: LiveTrackingState,
-    isSimulating: Boolean,
+    homeLocation: HomeLocation?,
     onStart: () -> Unit,
     onPauseToggle: () -> Unit,
     onStop: () -> Unit
@@ -1365,7 +1684,6 @@ private fun TelemetryHudCard(
                 Surface(
                     color = when {
                         tracking.isPaused -> Color(0xFFB45309)
-                        isSimulating -> Color(0xFF15803D)
                         tracking.isTracking -> Color(0xFF0E7490)
                         else -> Color(0xFF334155)
                     },
@@ -1373,7 +1691,6 @@ private fun TelemetryHudCard(
                 ) {
                     Text(
                         text = when {
-                            isSimulating -> "DEMO • ${tracking.activityState.name}"
                             !tracking.isTracking -> "READY"
                             tracking.isPaused -> "PAUSED"
                             else -> tracking.activityState.name
@@ -1387,12 +1704,14 @@ private fun TelemetryHudCard(
 
                 Text(
                     text = when {
-                        isSimulating -> "Val Thorens Demo Replay"
+                        homeLocation != null -> "Home: ${homeLocation.name}"
                         tracking.barometerActive -> "Barometer + GPS"
                         else -> "Tap any piste or lift to inspect"
                     },
                     color = Color(0xFF94A3B8),
-                    style = MaterialTheme.typography.labelSmall
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
@@ -1403,7 +1722,11 @@ private fun TelemetryHudCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 MetricCell("SPEED", "${tracking.speedKmh.roundToInt()}", "km/h")
-                MetricCell("ELEVATION", "${tracking.elevationM.roundToInt()}", "m")
+                MetricCell(
+                    "ELEVATION",
+                    if (tracking.hasGpsFix) "${tracking.elevationM.roundToInt()}" else "--",
+                    "m"
+                )
                 MetricCell("VERT DROP", "${tracking.verticalDropM.roundToInt()}", "m")
                 MetricCell("RUNS", "${tracking.runCount}", "runs")
             }
@@ -1425,18 +1748,16 @@ private fun TelemetryHudCard(
                         Text("Start Ski Tracking", fontWeight = FontWeight.Bold)
                     }
                 } else {
-                    if (!isSimulating) {
-                        Button(
-                            onClick = onPauseToggle,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(
-                                imageVector = if (tracking.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
-                                contentDescription = null
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(if (tracking.isPaused) "Resume" else "Pause")
-                        }
+                    Button(
+                        onClick = onPauseToggle,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(
+                            imageVector = if (tracking.isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                            contentDescription = null
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(if (tracking.isPaused) "Resume" else "Pause")
                     }
                     OutlinedButton(
                         onClick = onStop,
@@ -1444,7 +1765,7 @@ private fun TelemetryHudCard(
                     ) {
                         Icon(Icons.Default.Stop, contentDescription = null, tint = Color(0xFFEF4444))
                         Spacer(Modifier.width(6.dp))
-                        Text(if (isSimulating) "Stop Demo" else "Stop", color = Color(0xFFEF4444))
+                        Text("Stop", color = Color(0xFFEF4444))
                     }
                 }
             }

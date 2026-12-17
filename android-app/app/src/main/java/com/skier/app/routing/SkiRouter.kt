@@ -130,7 +130,7 @@ class SkiRouter(private val graph: RoutingGraph) {
     ): Boolean {
         if (edge.edgeType == "CONNECTOR") return true
 
-        val normalizedName = edge.name.trim().lowercase()
+        val normalizedName = ResortStatusRepository.normalizeName(edge.name)
         if (normalizedName.isNotEmpty() && normalizedName in closedNamesLower) {
             return false
         }
