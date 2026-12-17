@@ -2,6 +2,7 @@ package com.skier.app.wear.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,7 @@ private val HighContrastRed = Color(0xFFEF4444)
 
 /**
  * High-contrast Wear OS 6 ski telemetry screen designed for bright snow glare and ski gloves.
+ * Tap the active Navigation Cue Banner (or the NAV button) to open full Turn-by-Turn Navigation.
  */
 @Composable
 fun WearTelemetryScreen(
@@ -52,7 +54,8 @@ fun WearTelemetryScreen(
     navCue: WatchNavCueState,
     onStart: () -> Unit,
     onPauseResume: () -> Unit,
-    onStop: () -> Unit
+    onStop: () -> Unit,
+    onOpenNavigation: () -> Unit
 ) {
     val listState = rememberScalingLazyListState()
 
@@ -73,14 +76,14 @@ fun WearTelemetryScreen(
                 .fillMaxSize()
                 .background(PureBlack)
         ) {
-            // 1. Active Turn-by-Turn Navigation Cue Banner
+            // 1. Active Turn-by-Turn Navigation Cue Banner (tap to open full nav screen)
             if (navCue.active && navCue.instruction.isNotBlank()) {
                 item {
-                    NavCueBanner(navCue = navCue)
+                    NavCueBanner(navCue = navCue, onClick = onOpenNavigation)
                 }
             }
 
-            // 2. High-contrast Activity State Badge (RUN / LIFT / PAUSED / IDLE)
+            // 2. High-contrast Activity State Badge (RUN / LIFT / PAUSED / READY)
             item {
                 StatePill(
                     state = when {
@@ -102,9 +105,9 @@ fun WearTelemetryScreen(
                         lineHeight = 46.sp
                     )
                     Text(
-                        text = "KM/H",
+                        text = "KM/H  •  MAX ${telemetry.maxSpeedKmh.roundToInt()}",
                         color = BrightCyan,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -130,7 +133,31 @@ fun WearTelemetryScreen(
                 }
             }
 
-            // 5. Glove-friendly Oversized Controls
+            // 5. Turn-by-Turn Navigation Quick Launcher (always reachable with gloves)
+            item {
+                Button(
+                    onClick = onOpenNavigation,
+                    colors = ButtonDefaults.buttonColors(
+                        backgroundColor = if (navCue.active) Color(0xFF0F2942) else Color(0xFF1E293B),
+                        contentColor = BrightCyan
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                ) {
+                    Text(
+                        text = if (navCue.active) {
+                            "NAV • STEP ${navCue.stepIndex + 1}/${navCue.totalSteps.coerceAtLeast(1)}"
+                        } else {
+                            "TURN-BY-TURN NAV"
+                        },
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 12.sp
+                    )
+                }
+            }
+
+            // 6. Glove-friendly Oversized Controls
             item {
                 Spacer(Modifier.height(2.dp))
                 if (!telemetry.isTracking) {
@@ -192,12 +219,16 @@ fun WearTelemetryScreen(
                 }
             }
 
-            // 6. Phone GPS battery-saving indicator
+            // 7. Phone GPS battery-saving indicator + Runs/Lifts tally
             item {
                 Text(
-                    text = if (telemetry.isConnected) "Phone GPS Active" else "Waiting for Phone",
+                    text = if (telemetry.isConnected) {
+                        "${telemetry.runCount} runs • ${telemetry.liftCount} lifts • Phone GPS"
+                    } else {
+                        "Waiting for Phone"
+                    },
                     color = Color(0xFF94A3B8),
-                    fontSize = 11.sp,
+                    fontSize = 10.sp,
                     textAlign = TextAlign.Center
                 )
             }
@@ -206,19 +237,25 @@ fun WearTelemetryScreen(
 }
 
 @Composable
-private fun NavCueBanner(navCue: WatchNavCueState) {
+private fun NavCueBanner(navCue: WatchNavCueState, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color(0xFF0F2942), RoundedCornerShape(14.dp))
             .border(1.5.dp, BrightCyan, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            val distText = if (navCue.distanceMeters >= 1000) {
+                String.format("%.1f km", navCue.distanceMeters / 1000.0)
+            } else {
+                "${navCue.distanceMeters}m"
+            }
             Text(
-                text = if (navCue.edgeType == "LIFT") "NEXT LIFT" else "NEXT PISTE",
+                text = "${if (navCue.edgeType == "LIFT") "LIFT" else "PISTE"} • $distText • TAP FOR NAV",
                 color = BrightCyan,
-                fontSize = 10.sp,
+                fontSize = 9.sp,
                 fontWeight = FontWeight.ExtraBold
             )
             Text(

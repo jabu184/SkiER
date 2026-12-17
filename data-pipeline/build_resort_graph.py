@@ -118,6 +118,9 @@ def build_overpass_query(bbox: Tuple[float, float, float, float]) -> str:
   relation["piste:type"="downhill"]({bb});
   way["aerialway"]["aerialway"!="station"]["aerialway"!="pylon"]["aerialway"!="goods"]({bb});
   node["aerialway"="station"]({bb});
+  node["natural"="peak"]({bb});
+  node["amenity"~"^(restaurant|cafe|fast_food|toilets|shelter)$"]({bb});
+  node["tourism"~"^(alpine_hut|viewpoint)$"]({bb});
 );
 (._;>;);
 out body;
@@ -718,6 +721,69 @@ def build_graph_and_export(
         f"[connectors] Inserted {connector_count} directed CONNECTOR edges "
         f"({connector_count // 2} pairs within {CONNECTOR_MAX_DIST_M:.0f}m)."
     )
+
+    # Add alpine Point features (lift stations, peaks, mountain restaurants/chalets/POIs)
+    poi_count = 0
+    seen_poi_keys: Set[Tuple[str, str]] = set()
+    for nid, tags in osm_node_tags.items():
+        if nid not in osm_nodes:
+            continue
+        lat, lon = osm_nodes[nid]
+        ele = parse_float_ele(tags.get("ele")) or node_ele.get(nid)
+
+        edge_type: Optional[str] = None
+        poi_type = ""
+        name = (tags.get("name") or "").strip()
+
+        if tags.get("natural") == "peak" and name:
+            edge_type = "PEAK"
+            poi_type = "peak"
+        elif tags.get("aerialway") == "station" and name:
+            edge_type = "STATION"
+            poi_type = "station"
+        elif tags.get("amenity") in ("restaurant", "cafe", "fast_food", "toilets", "shelter"):
+            if name or tags.get("amenity") in ("toilets", "shelter"):
+                edge_type = "AMENITY"
+                poi_type = tags["amenity"]
+                if not name:
+                    name = poi_type.replace("_", " ").title()
+        elif tags.get("tourism") in ("alpine_hut", "viewpoint") and name:
+            edge_type = "AMENITY"
+            poi_type = tags["tourism"]
+
+        if edge_type is None:
+            continue
+
+        dedup_key = (edge_type, f"{name.lower()}@{lat:.3f},{lon:.3f}")
+        if dedup_key in seen_poi_keys:
+            continue
+        seen_poi_keys.add(dedup_key)
+
+        label = f"{name} ({int(round(ele))}m)" if (edge_type in ("PEAK", "STATION") and ele is not None) else name
+
+        geojson_features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "osm_id": nid,
+                    "edge_type": edge_type,
+                    "name": name,
+                    "label": label,
+                    "difficulty": "",
+                    "lift_type": "",
+                    "length_m": 0.0,
+                    "ele_m": round(ele, 1) if ele is not None else None,
+                    "poi_type": poi_type,
+                },
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [round(lon, 6), round(lat, 6)],
+                },
+            }
+        )
+        poi_count += 1
+
+    print(f"[poi] Added {poi_count} alpine Point features (peaks, lift stations, chalets/amenities).")
 
     # Export val_thorens.geojson
     output_dir.mkdir(parents=True, exist_ok=True)

@@ -7,7 +7,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 
 /**
- * Distinct glove-perceptible haptic cues for Wear OS navigation junctions and button presses.
+ * Distinct glove-perceptible haptic cues for Wear OS navigation turns, arrivals, and taps.
  */
 object WatchHaptics {
 
@@ -16,6 +16,14 @@ object WatchHaptics {
         // Distinct double-pulse pattern perceptible through ski jacket cuff & gloves
         val timings = longArrayOf(0L, 140L, 90L, 220L)
         val amplitudes = intArrayOf(0, 220, 0, 255)
+        vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, -1))
+    }
+
+    fun buzzArrivalAlert(context: Context) {
+        val vibrator = resolveVibrator(context) ?: return
+        // Celebratory triple-pulse when arriving at target lift/peak
+        val timings = longArrayOf(0L, 100L, 70L, 100L, 70L, 280L)
+        val amplitudes = intArrayOf(0, 200, 0, 220, 0, 255)
         vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, -1))
     }
 

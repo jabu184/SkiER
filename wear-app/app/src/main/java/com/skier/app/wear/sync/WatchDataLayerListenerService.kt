@@ -9,7 +9,7 @@ import com.google.android.gms.wearable.WearableListenerService
 /**
  * Background WearableListenerService receiving:
  * 1. Live telemetry frames from the phone via MessageClient (/skier/telemetry)
- * 2. Active navigation cues via DataClient (/skier/nav_cue) + haptic alert trigger
+ * 2. Active turn-by-turn navigation state via DataClient (/skier/nav_cue) + haptic alert trigger
  */
 class WatchDataLayerListenerService : WearableListenerService() {
 
@@ -26,27 +26,15 @@ class WatchDataLayerListenerService : WearableListenerService() {
                 event.dataItem.uri.path == WearSyncContract.PATH_NAV_CUE
             ) {
                 val map = DataMapItem.fromDataItem(event.dataItem).dataMap
-                val active = map.getBoolean(WearSyncContract.KEY_ACTIVE, false)
-                val instruction = map.getString(WearSyncContract.KEY_INSTRUCTION, "")
-                val distanceM = map.getInt(WearSyncContract.KEY_DISTANCE_M, 0)
-                val edgeType = map.getString(WearSyncContract.KEY_EDGE_TYPE, "")
-                val difficulty = map.getString(WearSyncContract.KEY_DIFFICULTY, "")
-                val triggerHaptic = map.getBoolean(WearSyncContract.KEY_TRIGGER_HAPTIC, false)
-                val updatedAtMs = map.getLong(WearSyncContract.KEY_UPDATED_AT_MS, 0L)
+                val nav = WatchTelemetryStore.updateFromDataMap(map)
+                val pattern = map.getString(WearSyncContract.KEY_HAPTIC_PATTERN, "NONE")
+                val trigger = map.getBoolean(WearSyncContract.KEY_TRIGGER_HAPTIC, false)
 
-                WatchTelemetryStore.updateNavCue(
-                    WatchNavCueState(
-                        active = active,
-                        instruction = instruction,
-                        distanceMeters = distanceM,
-                        edgeType = edgeType,
-                        difficulty = difficulty,
-                        updatedAtMs = updatedAtMs
-                    )
-                )
-
-                if (active && triggerHaptic) {
-                    WatchHaptics.buzzJunctionAlert(this)
+                if (nav.active && trigger) {
+                    when (pattern) {
+                        "ARRIVAL" -> WatchHaptics.buzzArrivalAlert(this)
+                        "TURN" -> WatchHaptics.buzzJunctionAlert(this)
+                    }
                 }
             }
         }

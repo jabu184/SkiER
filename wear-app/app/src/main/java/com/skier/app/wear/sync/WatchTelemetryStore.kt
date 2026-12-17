@@ -1,9 +1,11 @@
 package com.skier.app.wear.sync
 
+import com.google.android.gms.wearable.DataMap
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import org.json.JSONArray
 import org.json.JSONObject
 
 data class WatchTelemetryState(
@@ -20,12 +22,31 @@ data class WatchTelemetryState(
     val liftCount: Int = 0
 )
 
+data class WatchRouteStep(
+    val index: Int,
+    val instruction: String,
+    val edgeType: String,
+    val edgeName: String,
+    val difficulty: String,
+    val liftType: String,
+    val lengthM: Int
+)
+
 data class WatchNavCueState(
     val active: Boolean = false,
+    val destinationName: String = "",
     val instruction: String = "",
+    val nextInstruction: String = "",
     val distanceMeters: Int = 0,
     val edgeType: String = "",
+    val edgeName: String = "",
     val difficulty: String = "",
+    val liftType: String = "",
+    val stepIndex: Int = 0,
+    val totalSteps: Int = 0,
+    val etaMinutes: Int = 0,
+    val remainingMeters: Int = 0,
+    val steps: List<WatchRouteStep> = emptyList(),
     val updatedAtMs: Long = 0L
 )
 
@@ -57,7 +78,44 @@ object WatchTelemetryStore {
         }
     }
 
-    fun updateNavCue(cue: WatchNavCueState) {
-        _navCue.value = cue
+    fun updateFromDataMap(map: DataMap): WatchNavCueState {
+        val parsedSteps = parseSteps(map.getString(WearSyncContract.KEY_STEPS_JSON, "[]"))
+        val state = WatchNavCueState(
+            active = map.getBoolean(WearSyncContract.KEY_ACTIVE, false),
+            destinationName = map.getString(WearSyncContract.KEY_DESTINATION, ""),
+            instruction = map.getString(WearSyncContract.KEY_INSTRUCTION, ""),
+            nextInstruction = map.getString(WearSyncContract.KEY_NEXT_INSTRUCTION, ""),
+            distanceMeters = map.getInt(WearSyncContract.KEY_DISTANCE_M, 0),
+            edgeType = map.getString(WearSyncContract.KEY_EDGE_TYPE, ""),
+            edgeName = map.getString(WearSyncContract.KEY_EDGE_NAME, ""),
+            difficulty = map.getString(WearSyncContract.KEY_DIFFICULTY, ""),
+            liftType = map.getString(WearSyncContract.KEY_LIFT_TYPE, ""),
+            stepIndex = map.getInt(WearSyncContract.KEY_STEP_INDEX, 0),
+            totalSteps = map.getInt(WearSyncContract.KEY_TOTAL_STEPS, parsedSteps.size),
+            etaMinutes = map.getInt(WearSyncContract.KEY_ETA_MIN, 0),
+            remainingMeters = map.getInt(WearSyncContract.KEY_REMAINING_M, 0),
+            steps = parsedSteps,
+            updatedAtMs = map.getLong(WearSyncContract.KEY_UPDATED_AT_MS, 0L)
+        )
+        _navCue.value = state
+        return state
+    }
+
+    private fun parseSteps(rawJson: String): List<WatchRouteStep> {
+        return runCatching {
+            val arr = JSONArray(rawJson)
+            List(arr.length()) { i ->
+                val obj = arr.getJSONObject(i)
+                WatchRouteStep(
+                    index = obj.optInt("idx", i),
+                    instruction = obj.optString("instruction", ""),
+                    edgeType = obj.optString("edgeType", ""),
+                    edgeName = obj.optString("edgeName", ""),
+                    difficulty = obj.optString("difficulty", ""),
+                    liftType = obj.optString("liftType", ""),
+                    lengthM = obj.optInt("lengthM", 0)
+                )
+            }
+        }.getOrDefault(emptyList())
     }
 }
