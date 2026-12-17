@@ -26,6 +26,8 @@ import com.skier.app.routing.SkiRouter
 import com.skier.app.tracking.TrackingStateStore
 import com.skier.app.wear.WearNavCommandBus
 import com.skier.app.wear.WearSyncContract
+import com.skier.app.webcam.ResortWebcam
+import com.skier.app.webcam.ValThorensWebcams
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,6 +42,7 @@ import kotlin.math.roundToInt
 data class MapLayerConfig(
     val showLabels: Boolean = true,
     val showStatusColors: Boolean = true,
+    val showWebcams: Boolean = true,
     val showLifts: Boolean = true,
     val showPois: Boolean = true,
     val showTopoBase: Boolean = true,
@@ -102,6 +105,7 @@ data class MapUiState(
     val routeError: String? = null,
     val layerConfig: MapLayerConfig = MapLayerConfig(),
     val inspectedFeature: InspectedFeature? = null,
+    val selectedWebcam: ResortWebcam? = null,
     val cameraFocus: CameraFocusRequest? = null,
     val statusGeoJson: String? = null
 ) {
@@ -382,6 +386,30 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
 
     fun dismissInspector() {
         _uiState.update { it.copy(inspectedFeature = null) }
+    }
+
+    fun selectWebcamById(webcamId: String) {
+        val cam = ValThorensWebcams.findById(webcamId) ?: return
+        _uiState.update { it.copy(selectedWebcam = cam, inspectedFeature = null) }
+    }
+
+    fun dismissWebcam() {
+        _uiState.update { it.copy(selectedWebcam = null) }
+    }
+
+    fun navigateToWebcam(webcam: ResortWebcam) {
+        val snapped = router?.nearestNode(webcam.lat, webcam.lon) ?: return
+        val destLandmark = ResortLandmark(
+            label = webcam.name,
+            edgeType = "WEBCAM",
+            subType = webcam.sector,
+            nodeId = snapped.id,
+            lat = snapped.lat,
+            lon = snapped.lon,
+            ele = webcam.elevationM.toDouble()
+        )
+        _uiState.update { it.copy(selectedDestination = destLandmark, selectedWebcam = null) }
+        computeRoute(useCurrentGpsStart = trackingState.value.hasGpsFix)
     }
 
     fun setInspectedAsHome() {

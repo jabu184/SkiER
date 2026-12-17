@@ -99,6 +99,7 @@ import com.skier.app.ui.theme.PisteBlue
 import com.skier.app.ui.theme.PisteGreen
 import com.skier.app.ui.theme.PisteRed
 import com.skier.app.ui.theme.SafetyOrange
+import com.skier.app.webcam.ValThorensWebcams
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
@@ -154,11 +155,13 @@ import org.maplibre.geojson.Point
 import kotlin.math.roundToInt
 
 private const val SOURCE_RESORT = "val-thorens-source"
+private const val SOURCE_WEBCAMS = "val-thorens-webcams-source"
 private const val SOURCE_ROUTE = "active-route-source"
 private const val SOURCE_USER = "user-location-source"
 private const val SOURCE_HOME = "home-location-source"
 
 private const val IMAGE_NO_ENTRY = "no-entry-sign-icon"
+private const val IMAGE_WEBCAM = "webcam-pin-icon"
 
 private const val LAYER_TOPO = "topo-base-layer"
 private const val LAYER_PISTES_CASING = "pistes-casing-layer"
@@ -169,6 +172,8 @@ private const val LAYER_LIFTS_OPEN = "lifts-open-layer"
 private const val LAYER_LIFTS_CLOSED = "lifts-closed-layer"
 private const val LAYER_CLOSED_NO_ENTRY = "closed-no-entry-layer"
 private const val LAYER_POIS = "pois-circle-layer"
+private const val LAYER_WEBCAMS = "webcams-symbol-layer"
+private const val LAYER_WEBCAM_LABELS = "webcams-label-layer"
 private const val LAYER_PISTE_LABELS = "pistes-label-layer"
 private const val LAYER_LIFT_LABELS = "lifts-label-layer"
 private const val LAYER_POI_LABELS = "pois-label-layer"
@@ -256,6 +261,9 @@ fun MapScreen(
             onFeatureTapped = { name, type, diff, liftType, poiType, len, ele, lat, lon ->
                 viewModel.inspectMapFeature(name, type, diff, liftType, poiType, len, ele, lat, lon)
             },
+            onWebcamTapped = { webcamId ->
+                viewModel.selectWebcamById(webcamId)
+            },
             modifier = Modifier.fillMaxSize()
         )
 
@@ -302,6 +310,7 @@ fun MapScreen(
                 layerConfig = uiState.layerConfig,
                 onToggleLabels = { viewModel.updateLayerConfig { it.copy(showLabels = !it.showLabels) } },
                 onToggleStatus = { viewModel.updateLayerConfig { it.copy(showStatusColors = !it.showStatusColors) } },
+                onToggleWebcams = { viewModel.updateLayerConfig { it.copy(showWebcams = !it.showWebcams) } },
                 onTogglePois = { viewModel.updateLayerConfig { it.copy(showPois = !it.showPois) } }
             )
 
@@ -419,6 +428,15 @@ fun MapScreen(
                 }
             )
         }
+    }
+
+    // Live Webcam Preview Dialog (tap any camera marker on the map)
+    uiState.selectedWebcam?.let { webcam ->
+        WebcamPreviewDialog(
+            webcam = webcam,
+            onNavigateHere = { viewModel.navigateToWebcam(webcam) },
+            onDismiss = { viewModel.dismissWebcam() }
+        )
     }
 
     // Feature Inspector Sheet (tap any piste, lift, peak, station, or chalet on the map)
@@ -622,6 +640,7 @@ private fun ValThorensMapView(
         lat: Double,
         lon: Double
     ) -> Unit,
+    onWebcamTapped: (webcamId: String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -739,6 +758,14 @@ private fun ValThorensMapView(
                             screenPt.x + 28f,
                             screenPt.y + 28f
                         )
+                        // Check webcam pins first so tapping a camera opens live preview immediately
+                        val camHits = map.queryRenderedFeatures(hitBox, LAYER_WEBCAMS)
+                        val camId = camHits.firstOrNull()?.safeString("webcam_id")
+                        if (camId != null) {
+                            onWebcamTapped(camId)
+                            return@addOnMapClickListener true
+                        }
+
                         val hits = map.queryRenderedFeatures(
                             hitBox,
                             LAYER_POIS,
@@ -819,10 +846,42 @@ private fun createNoEntryBitmap(): Bitmap {
     return bmp
 }
 
+private fun createWebcamPinBitmap(): Bitmap {
+    val size = 64
+    val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    val cx = size / 2f
+    val cy = size / 2f
+
+    val whitePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
+    val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.parseColor("#0284C7") }
+    val lensPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.parseColor("#0B1320") }
+
+    // Outer white ring + glacier-blue badge
+    canvas.drawCircle(cx, cy, size / 2f - 1f, whitePaint)
+    canvas.drawCircle(cx, cy, size / 2f - 5f, bgPaint)
+
+    // Camera viewfinder bump + rectangular camera body + dark circular lens
+    canvas.drawRoundRect(RectF(cx - 8f, cy - 15f, cx + 8f, cy - 8f), 2.5f, 2.5f, whitePaint)
+    canvas.drawRoundRect(RectF(cx - 16f, cy - 10f, cx + 16f, cy + 12f), 4f, 4f, whitePaint)
+    canvas.drawCircle(cx, cy + 1f, 6.5f, lensPaint)
+    canvas.drawCircle(cx, cy + 1f, 3.0f, bgPaint)
+    return bmp
+}
+
 private fun installResortLayers(style: Style, initialGeoJson: String?) {
     val geoJson = initialGeoJson ?: """{"type":"FeatureCollection","features":[]}"""
     style.addImage(IMAGE_NO_ENTRY, createNoEntryBitmap())
+    style.addImage(IMAGE_WEBCAM, createWebcamPinBitmap())
     style.addSource(GeoJsonSource(SOURCE_RESORT, geoJson))
+
+    val webcamFeatures = ValThorensWebcams.all.map { cam ->
+        Feature.fromGeometry(Point.fromLngLat(cam.lon, cam.lat)).apply {
+            addStringProperty("webcam_id", cam.id)
+            addStringProperty("label", "${cam.name} (${cam.elevationM}m)")
+        }
+    }
+    style.addSource(GeoJsonSource(SOURCE_WEBCAMS, FeatureCollection.fromFeatures(webcamFeatures)))
     style.addSource(GeoJsonSource(SOURCE_ROUTE, FeatureCollection.fromFeatures(emptyArray())))
     style.addSource(GeoJsonSource(SOURCE_HOME, FeatureCollection.fromFeatures(emptyArray())))
     style.addSource(GeoJsonSource(SOURCE_USER, FeatureCollection.fromFeatures(emptyArray())))
@@ -1051,6 +1110,29 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
         )
     }
 
+    // Live Webcam icon markers + labels
+    val webcamLayer = SymbolLayer(LAYER_WEBCAMS, SOURCE_WEBCAMS).apply {
+        setProperties(
+            iconImage(IMAGE_WEBCAM),
+            iconSize(0.58f),
+            iconAllowOverlap(true),
+            iconIgnorePlacement(true)
+        )
+    }
+
+    val webcamLabels = SymbolLayer(LAYER_WEBCAM_LABELS, SOURCE_WEBCAMS).apply {
+        setProperties(
+            textField(get("label")),
+            textFont(arrayOf("Noto Sans Regular")),
+            textSize(10.5f),
+            textAnchor(Property.TEXT_ANCHOR_TOP),
+            textOffset(arrayOf(0f, 1.35f)),
+            textColor("#0369A1"),
+            textHaloColor("#FFFFFF"),
+            textHaloWidth(1.8f)
+        )
+    }
+
     style.addLayer(pisteCasing)
     style.addLayer(pistesOpen)
     style.addLayer(pistesClosed)
@@ -1062,6 +1144,8 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
     style.addLayer(liftLabels)
     style.addLayer(poiLabels)
     style.addLayer(closedNoEntryLayer)
+    style.addLayer(webcamLayer)
+    style.addLayer(webcamLabels)
     style.addLayer(routeCasing)
     style.addLayer(routeLayer)
     style.addLayer(homePin)
@@ -1183,6 +1267,12 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
     style.getLayer(LAYER_POI_LABELS)?.setProperties(
         visibility(if (cfg.showLabels && cfg.showPois) Property.VISIBLE else Property.NONE)
     )
+    style.getLayer(LAYER_WEBCAMS)?.setProperties(
+        visibility(if (cfg.showWebcams) Property.VISIBLE else Property.NONE)
+    )
+    style.getLayer(LAYER_WEBCAM_LABELS)?.setProperties(
+        visibility(if (cfg.showWebcams && cfg.showLabels) Property.VISIBLE else Property.NONE)
+    )
 }
 
 @Composable
@@ -1214,6 +1304,7 @@ private fun QuickMapFilterChips(
     layerConfig: MapLayerConfig,
     onToggleLabels: () -> Unit,
     onToggleStatus: () -> Unit,
+    onToggleWebcams: () -> Unit,
     onTogglePois: () -> Unit
 ) {
     Row(
@@ -1231,6 +1322,11 @@ private fun QuickMapFilterChips(
             selected = layerConfig.showStatusColors,
             onClick = onToggleStatus,
             label = { Text("Status") }
+        )
+        FilterChip(
+            selected = layerConfig.showWebcams,
+            onClick = onToggleWebcams,
+            label = { Text("Webcams") }
         )
         FilterChip(
             selected = layerConfig.showPois,
@@ -1491,6 +1587,9 @@ private fun MapLayersFilterSheet(
         }
         LayerToggleRow("Show Ski Lifts", config.showLifts) { checked ->
             onUpdate { it.copy(showLifts = checked) }
+        }
+        LayerToggleRow("Show Live Webcams", config.showWebcams) { checked ->
+            onUpdate { it.copy(showWebcams = checked) }
         }
         LayerToggleRow("Show Peaks, Stations & Chalets", config.showPois) { checked ->
             onUpdate { it.copy(showPois = checked) }
