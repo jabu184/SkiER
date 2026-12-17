@@ -7,6 +7,7 @@ import com.skier.app.routing.NavGraphRepository
 import com.skier.app.routing.ResortStatusRepository
 import com.skier.app.update.AppUpdateManager
 import com.skier.app.wear.WearSyncManager
+import com.skier.app.weather.WeatherRepository
 import org.maplibre.android.MapLibre
 
 class SkiErApplication : Application() {
@@ -23,6 +24,9 @@ class SkiErApplication : Application() {
     lateinit var homeLocationRepository: HomeLocationRepository
         private set
 
+    lateinit var weatherRepository: WeatherRepository
+        private set
+
     lateinit var wearSyncManager: WearSyncManager
         private set
 
@@ -36,6 +40,7 @@ class SkiErApplication : Application() {
         navGraphRepository = NavGraphRepository(this)
         resortStatusRepository = ResortStatusRepository(this)
         homeLocationRepository = HomeLocationRepository(this)
+        weatherRepository = WeatherRepository(this)
         wearSyncManager = WearSyncManager(this)
         appUpdateManager = AppUpdateManager(this)
     }

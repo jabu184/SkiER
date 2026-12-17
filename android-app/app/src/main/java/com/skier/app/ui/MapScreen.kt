@@ -1,6 +1,9 @@
 package com.skier.app.ui
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.RectF
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -120,6 +123,11 @@ import org.maplibre.android.style.layers.PropertyFactory.circleOpacity
 import org.maplibre.android.style.layers.PropertyFactory.circleRadius
 import org.maplibre.android.style.layers.PropertyFactory.circleStrokeColor
 import org.maplibre.android.style.layers.PropertyFactory.circleStrokeWidth
+import org.maplibre.android.style.layers.PropertyFactory.iconAllowOverlap
+import org.maplibre.android.style.layers.PropertyFactory.iconIgnorePlacement
+import org.maplibre.android.style.layers.PropertyFactory.iconImage
+import org.maplibre.android.style.layers.PropertyFactory.iconRotationAlignment
+import org.maplibre.android.style.layers.PropertyFactory.iconSize
 import org.maplibre.android.style.layers.PropertyFactory.lineCap
 import org.maplibre.android.style.layers.PropertyFactory.lineColor
 import org.maplibre.android.style.layers.PropertyFactory.lineDasharray
@@ -127,6 +135,7 @@ import org.maplibre.android.style.layers.PropertyFactory.lineJoin
 import org.maplibre.android.style.layers.PropertyFactory.lineOpacity
 import org.maplibre.android.style.layers.PropertyFactory.lineWidth
 import org.maplibre.android.style.layers.PropertyFactory.symbolPlacement
+import org.maplibre.android.style.layers.PropertyFactory.symbolSpacing
 import org.maplibre.android.style.layers.PropertyFactory.textAnchor
 import org.maplibre.android.style.layers.PropertyFactory.textColor
 import org.maplibre.android.style.layers.PropertyFactory.textField
@@ -149,10 +158,16 @@ private const val SOURCE_ROUTE = "active-route-source"
 private const val SOURCE_USER = "user-location-source"
 private const val SOURCE_HOME = "home-location-source"
 
+private const val IMAGE_NO_ENTRY = "no-entry-sign-icon"
+
 private const val LAYER_TOPO = "topo-base-layer"
 private const val LAYER_PISTES_CASING = "pistes-casing-layer"
-private const val LAYER_PISTES = "pistes-layer"
-private const val LAYER_LIFTS = "lifts-layer"
+private const val LAYER_PISTES_OPEN = "pistes-open-layer"
+private const val LAYER_PISTES_CLOSED = "pistes-closed-layer"
+private const val LAYER_LIFTS_CASING = "lifts-casing-layer"
+private const val LAYER_LIFTS_OPEN = "lifts-open-layer"
+private const val LAYER_LIFTS_CLOSED = "lifts-closed-layer"
+private const val LAYER_CLOSED_NO_ENTRY = "closed-no-entry-layer"
 private const val LAYER_POIS = "pois-circle-layer"
 private const val LAYER_PISTE_LABELS = "pistes-label-layer"
 private const val LAYER_LIFT_LABELS = "lifts-label-layer"
@@ -285,11 +300,9 @@ fun MapScreen(
 
             QuickMapFilterChips(
                 layerConfig = uiState.layerConfig,
-                maxDifficulty = uiState.maxDifficulty,
                 onToggleLabels = { viewModel.updateLayerConfig { it.copy(showLabels = !it.showLabels) } },
                 onToggleStatus = { viewModel.updateLayerConfig { it.copy(showStatusColors = !it.showStatusColors) } },
-                onTogglePois = { viewModel.updateLayerConfig { it.copy(showPois = !it.showPois) } },
-                onSelectMaxDifficulty = viewModel::setMaxDifficulty
+                onTogglePois = { viewModel.updateLayerConfig { it.copy(showPois = !it.showPois) } }
             )
 
             // Live GPS acquisition banner ("Waiting for GPS...") + Live Status legend pill
@@ -430,7 +443,6 @@ fun MapScreen(
                 config = uiState.layerConfig,
                 homeLocation = homeLocation,
                 onUpdate = viewModel::updateLayerConfig,
-                onToggleDifficulty = viewModel::toggleDifficultyVisibility,
                 onChangeHome = {
                     showLayerSheet = false
                     showHomePickerSheet = true
@@ -727,7 +739,14 @@ private fun ValThorensMapView(
                             screenPt.x + 28f,
                             screenPt.y + 28f
                         )
-                        val hits = map.queryRenderedFeatures(hitBox, LAYER_POIS, LAYER_LIFTS, LAYER_PISTES)
+                        val hits = map.queryRenderedFeatures(
+                            hitBox,
+                            LAYER_POIS,
+                            LAYER_LIFTS_OPEN,
+                            LAYER_LIFTS_CLOSED,
+                            LAYER_PISTES_OPEN,
+                            LAYER_PISTES_CLOSED
+                        )
                         val feat = hits.firstOrNull() ?: return@addOnMapClickListener false
 
                         val name = feat.safeString("name") ?: return@addOnMapClickListener false
@@ -778,14 +797,37 @@ private fun difficultyColorExpression(): Expression = match(
     stop("expert", "#111111")
 )
 
+private fun createNoEntryBitmap(): Bitmap {
+    val size = 56
+    val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    val cx = size / 2f
+    val cy = size / 2f
+
+    val whitePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
+    val redPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.parseColor("#DC2626") }
+
+    // Classic European No-Entry road sign: white rim, crimson circle, thick white horizontal bar
+    canvas.drawCircle(cx, cy, size / 2f - 1f, whitePaint)
+    canvas.drawCircle(cx, cy, size / 2f - 5f, redPaint)
+    canvas.drawRoundRect(
+        RectF(size * 0.20f, cy - 4.5f, size * 0.80f, cy + 4.5f),
+        3f,
+        3f,
+        whitePaint
+    )
+    return bmp
+}
+
 private fun installResortLayers(style: Style, initialGeoJson: String?) {
     val geoJson = initialGeoJson ?: """{"type":"FeatureCollection","features":[]}"""
+    style.addImage(IMAGE_NO_ENTRY, createNoEntryBitmap())
     style.addSource(GeoJsonSource(SOURCE_RESORT, geoJson))
     style.addSource(GeoJsonSource(SOURCE_ROUTE, FeatureCollection.fromFeatures(emptyArray())))
     style.addSource(GeoJsonSource(SOURCE_HOME, FeatureCollection.fromFeatures(emptyArray())))
     style.addSource(GeoJsonSource(SOURCE_USER, FeatureCollection.fromFeatures(emptyArray())))
 
-    // White (or red for CLOSED) halo casing beneath pistes
+    // White halo casing beneath pistes so every trail color pops against snow/topo
     val pisteCasing = LineLayer(LAYER_PISTES_CASING, SOURCE_RESORT).apply {
         setFilter(eq(get("edge_type"), literal("PISTE")))
         setProperties(
@@ -793,35 +835,93 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
             lineJoin(Property.LINE_JOIN_ROUND),
             lineWidth(5.8f),
             lineColor("#FFFFFF"),
-            lineOpacity(0.88f)
+            lineOpacity(0.85f)
         )
     }
 
-    // Color-coded downhill pistes
-    val pisteLayer = LineLayer(LAYER_PISTES, SOURCE_RESORT).apply {
-        setFilter(eq(get("edge_type"), literal("PISTE")))
+    // Open downhill pistes: solid line in real difficulty color
+    val pistesOpen = LineLayer(LAYER_PISTES_OPEN, SOURCE_RESORT).apply {
+        setFilter(all(eq(get("edge_type"), literal("PISTE")), neq(get("status"), literal("CLOSED"))))
         setProperties(
             lineCap(Property.LINE_CAP_ROUND),
             lineJoin(Property.LINE_JOIN_ROUND),
-            lineWidth(3.4f),
+            lineWidth(3.5f),
             lineOpacity(0.95f),
             lineColor(difficultyColorExpression())
         )
     }
 
-    // Dashed ski lifts (emerald green = OPEN, crimson red = CLOSED, amber = FORECAST when Status ON)
-    val liftLayer = LineLayer(LAYER_LIFTS, SOURCE_RESORT).apply {
+    // Closed downhill pistes: SAME difficulty color, dashed line
+    val pistesClosed = LineLayer(LAYER_PISTES_CLOSED, SOURCE_RESORT).apply {
+        setFilter(all(eq(get("edge_type"), literal("PISTE")), eq(get("status"), literal("CLOSED"))))
+        setProperties(
+            lineCap(Property.LINE_CAP_BUTT),
+            lineJoin(Property.LINE_JOIN_ROUND),
+            lineWidth(3.5f),
+            lineOpacity(0.85f),
+            lineColor(difficultyColorExpression()),
+            lineDasharray(arrayOf(2.2f, 1.8f))
+        )
+    }
+
+    // White halo casing beneath ski lifts for high contrast
+    val liftsCasing = LineLayer(LAYER_LIFTS_CASING, SOURCE_RESORT).apply {
         setFilter(eq(get("edge_type"), literal("LIFT")))
+        setProperties(
+            lineCap(Property.LINE_CAP_ROUND),
+            lineJoin(Property.LINE_JOIN_ROUND),
+            lineWidth(5.2f),
+            lineColor("#FFFFFF"),
+            lineOpacity(0.82f)
+        )
+    }
+
+    // Open ski lifts: solid crisp dark slate line
+    val liftsOpen = LineLayer(LAYER_LIFTS_OPEN, SOURCE_RESORT).apply {
+        setFilter(all(eq(get("edge_type"), literal("LIFT")), neq(get("status"), literal("CLOSED"))))
+        setProperties(
+            lineCap(Property.LINE_CAP_ROUND),
+            lineJoin(Property.LINE_JOIN_ROUND),
+            lineWidth(3.0f),
+            lineColor("#1E293B")
+        )
+    }
+
+    // Closed ski lifts: dashed line in matching lift color
+    val liftsClosed = LineLayer(LAYER_LIFTS_CLOSED, SOURCE_RESORT).apply {
+        setFilter(all(eq(get("edge_type"), literal("LIFT")), eq(get("status"), literal("CLOSED"))))
         setProperties(
             lineCap(Property.LINE_CAP_BUTT),
             lineJoin(Property.LINE_JOIN_MITER),
             lineWidth(3.2f),
             lineColor("#1E293B"),
-            lineDasharray(arrayOf(2.5f, 1.4f))
+            lineDasharray(arrayOf(2.2f, 1.8f))
         )
     }
 
-    // Alpine POIs (peaks, lift stations inheriting lift status, mountain restaurants/chalets)
+    // Bold No-Entry signs overlaid cleanly along all CLOSED pistes and CLOSED lifts
+    val closedNoEntryLayer = SymbolLayer(LAYER_CLOSED_NO_ENTRY, SOURCE_RESORT).apply {
+        setFilter(
+            all(
+                eq(get("status"), literal("CLOSED")),
+                any(
+                    eq(get("edge_type"), literal("PISTE")),
+                    eq(get("edge_type"), literal("LIFT"))
+                )
+            )
+        )
+        setProperties(
+            symbolPlacement(Property.SYMBOL_PLACEMENT_LINE),
+            symbolSpacing(95f),
+            iconImage(IMAGE_NO_ENTRY),
+            iconSize(0.50f),
+            iconAllowOverlap(true),
+            iconIgnorePlacement(true),
+            iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_VIEWPORT)
+        )
+    }
+
+    // Alpine POIs (peaks, lift stations, mountain restaurants/chalets)
     val poiLayer = CircleLayer(LAYER_POIS, SOURCE_RESORT).apply {
         setFilter(
             any(
@@ -952,12 +1052,16 @@ private fun installResortLayers(style: Style, initialGeoJson: String?) {
     }
 
     style.addLayer(pisteCasing)
-    style.addLayer(pisteLayer)
-    style.addLayer(liftLayer)
+    style.addLayer(pistesOpen)
+    style.addLayer(pistesClosed)
+    style.addLayer(liftsCasing)
+    style.addLayer(liftsOpen)
+    style.addLayer(liftsClosed)
     style.addLayer(poiLayer)
     style.addLayer(pisteLabels)
     style.addLayer(liftLabels)
     style.addLayer(poiLabels)
+    style.addLayer(closedNoEntryLayer)
     style.addLayer(routeCasing)
     style.addLayer(routeLayer)
     style.addLayer(homePin)
@@ -971,117 +1075,72 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
         visibility(if (cfg.showTopoBase) Property.VISIBLE else Property.NONE)
     )
 
-    val diffConditions = cfg.visibleDifficulties.map { diff ->
-        val osmName = when (diff) {
-            PisteDifficulty.NOVICE -> "novice"
-            PisteDifficulty.EASY -> "easy"
-            PisteDifficulty.INTERMEDIATE -> "intermediate"
-            PisteDifficulty.ADVANCED -> "advanced"
-            PisteDifficulty.EXPERT -> "expert"
-        }
-        eq(get("difficulty"), literal(osmName))
-    }.toTypedArray()
-
-    val pisteFilter = if (cfg.hideClosed) {
-        all(
-            eq(get("edge_type"), literal("PISTE")),
-            neq(get("status"), literal("CLOSED")),
-            any(*diffConditions)
-        )
+    val allPistesFilter = if (cfg.hideClosed) {
+        all(eq(get("edge_type"), literal("PISTE")), neq(get("status"), literal("CLOSED")))
     } else {
-        all(
-            eq(get("edge_type"), literal("PISTE")),
-            any(*diffConditions)
-        )
+        eq(get("edge_type"), literal("PISTE"))
     }
+    val openPistesFilter = if (cfg.showStatusColors) {
+        all(eq(get("edge_type"), literal("PISTE")), neq(get("status"), literal("CLOSED")))
+    } else {
+        allPistesFilter
+    }
+    val closedPistesFilter = all(eq(get("edge_type"), literal("PISTE")), eq(get("status"), literal("CLOSED")))
 
-    // Piste casing highlights CLOSED runs with a distinct red outline when Status mode is ON
-    (style.getLayer(LAYER_PISTES_CASING) as? LineLayer)?.apply {
-        setFilter(pisteFilter)
+    (style.getLayer(LAYER_PISTES_CASING) as? LineLayer)?.setFilter(allPistesFilter)
+    (style.getLayer(LAYER_PISTES_OPEN) as? LineLayer)?.setFilter(openPistesFilter)
+    (style.getLayer(LAYER_PISTES_CLOSED) as? LineLayer)?.apply {
+        setFilter(closedPistesFilter)
         setProperties(
-            lineColor(
-                if (cfg.showStatusColors) {
-                    switchCase(
-                        eq(get("status"), literal("CLOSED")),
-                        literal("#EF4444"),
-                        eq(get("status"), literal("FORECAST")),
-                        literal("#F59E0B"),
-                        literal("#FFFFFF")
-                    )
-                } else {
-                    literal("#FFFFFF")
-                }
-            )
+            visibility(if (cfg.showStatusColors && !cfg.hideClosed) Property.VISIBLE else Property.NONE)
         )
     }
 
-    (style.getLayer(LAYER_PISTES) as? LineLayer)?.apply {
-        setFilter(pisteFilter)
-        if (cfg.showStatusColors) {
-            setProperties(
-                lineColor(
-                    switchCase(
-                        eq(get("status"), literal("CLOSED")),
-                        literal("#94A3B8"),
-                        difficultyColorExpression()
-                    )
-                ),
-                lineOpacity(
-                    switchCase(
-                        eq(get("status"), literal("CLOSED")),
-                        literal(0.55f),
-                        literal(0.95f)
-                    )
-                )
-            )
-        } else {
-            setProperties(
-                lineColor(difficultyColorExpression()),
-                lineOpacity(0.95f)
-            )
-        }
-    }
-
-    // Lifts: emerald green = OPEN, crimson red = CLOSED, amber = FORECAST when Status mode is ON
-    val liftFilter = if (cfg.hideClosed) {
+    val allLiftsFilter = if (cfg.hideClosed) {
         all(eq(get("edge_type"), literal("LIFT")), neq(get("status"), literal("CLOSED")))
     } else {
         eq(get("edge_type"), literal("LIFT"))
     }
-    (style.getLayer(LAYER_LIFTS) as? LineLayer)?.apply {
-        setFilter(liftFilter)
+    val openLiftsFilter = if (cfg.showStatusColors) {
+        all(eq(get("edge_type"), literal("LIFT")), neq(get("status"), literal("CLOSED")))
+    } else {
+        allLiftsFilter
+    }
+    val closedLiftsFilter = all(eq(get("edge_type"), literal("LIFT")), eq(get("status"), literal("CLOSED")))
+
+    val liftsVis = if (cfg.showLifts) Property.VISIBLE else Property.NONE
+    (style.getLayer(LAYER_LIFTS_CASING) as? LineLayer)?.apply {
+        setFilter(allLiftsFilter)
+        setProperties(visibility(liftsVis))
+    }
+    (style.getLayer(LAYER_LIFTS_OPEN) as? LineLayer)?.apply {
+        setFilter(openLiftsFilter)
+        setProperties(visibility(liftsVis))
+    }
+    (style.getLayer(LAYER_LIFTS_CLOSED) as? LineLayer)?.apply {
+        setFilter(closedLiftsFilter)
         setProperties(
-            visibility(if (cfg.showLifts) Property.VISIBLE else Property.NONE),
-            lineWidth(
-                if (cfg.showStatusColors) {
-                    switchCase(
-                        eq(get("status"), literal("CLOSED")),
-                        literal(3.8f),
-                        literal(3.2f)
-                    )
-                } else {
-                    literal(2.6f)
-                }
-            ),
-            lineColor(
-                if (cfg.showStatusColors) {
-                    switchCase(
-                        eq(get("status"), literal("OPEN")),
-                        literal("#16A34A"),
-                        eq(get("status"), literal("CLOSED")),
-                        literal("#DC2626"),
-                        eq(get("status"), literal("FORECAST")),
-                        literal("#F59E0B"),
-                        literal("#334155")
-                    )
-                } else {
-                    literal("#1E293B")
-                }
-            )
+            visibility(if (cfg.showLifts && cfg.showStatusColors && !cfg.hideClosed) Property.VISIBLE else Property.NONE)
         )
     }
 
-    // POIs: lift stations also color green/red/amber by live lift status when Status mode is ON
+    // No-Entry sign overlay on closed pistes (and closed lifts when lifts are shown)
+    val closedSignFilter = if (cfg.showLifts) {
+        all(
+            eq(get("status"), literal("CLOSED")),
+            any(eq(get("edge_type"), literal("PISTE")), eq(get("edge_type"), literal("LIFT")))
+        )
+    } else {
+        all(eq(get("status"), literal("CLOSED")), eq(get("edge_type"), literal("PISTE")))
+    }
+    (style.getLayer(LAYER_CLOSED_NO_ENTRY) as? SymbolLayer)?.apply {
+        setFilter(closedSignFilter)
+        setProperties(
+            visibility(if (cfg.showStatusColors && !cfg.hideClosed) Property.VISIBLE else Property.NONE)
+        )
+    }
+
+    // POIs: lift stations also reflect open/closed status cleanly
     (style.getLayer(LAYER_POIS) as? CircleLayer)?.apply {
         setProperties(
             visibility(if (cfg.showPois) Property.VISIBLE else Property.NONE),
@@ -1114,11 +1173,11 @@ private fun applyLayerConfig(style: Style, cfg: MapLayerConfig) {
     }
 
     style.getLayer(LAYER_PISTE_LABELS)?.apply {
-        (this as? SymbolLayer)?.setFilter(pisteFilter)
+        (this as? SymbolLayer)?.setFilter(allPistesFilter)
         setProperties(visibility(if (cfg.showLabels) Property.VISIBLE else Property.NONE))
     }
     style.getLayer(LAYER_LIFT_LABELS)?.apply {
-        (this as? SymbolLayer)?.setFilter(liftFilter)
+        (this as? SymbolLayer)?.setFilter(allLiftsFilter)
         setProperties(visibility(if (cfg.showLabels && cfg.showLifts) Property.VISIBLE else Property.NONE))
     }
     style.getLayer(LAYER_POI_LABELS)?.setProperties(
@@ -1153,19 +1212,10 @@ private fun QuickSearchBar(onClick: () -> Unit) {
 @Composable
 private fun QuickMapFilterChips(
     layerConfig: MapLayerConfig,
-    maxDifficulty: PisteDifficulty,
     onToggleLabels: () -> Unit,
     onToggleStatus: () -> Unit,
-    onTogglePois: () -> Unit,
-    onSelectMaxDifficulty: (PisteDifficulty) -> Unit
+    onTogglePois: () -> Unit
 ) {
-    val diffOptions = listOf(
-        PisteDifficulty.NOVICE to PisteGreen,
-        PisteDifficulty.EASY to PisteBlue,
-        PisteDifficulty.INTERMEDIATE to PisteRed,
-        PisteDifficulty.EXPERT to PisteBlack
-    )
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1187,23 +1237,6 @@ private fun QuickMapFilterChips(
             onClick = onTogglePois,
             label = { Text("POIs") }
         )
-        diffOptions.forEach { (diff, swatch) ->
-            FilterChip(
-                selected = maxDifficulty == diff,
-                onClick = { onSelectMaxDifficulty(diff) },
-                label = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(9.dp)
-                                .background(swatch, CircleShape)
-                        )
-                        Spacer(Modifier.width(5.dp))
-                        Text("≤ ${diff.displayName}")
-                    }
-                }
-            )
-        }
     }
 }
 
@@ -1436,7 +1469,6 @@ private fun MapLayersFilterSheet(
     config: MapLayerConfig,
     homeLocation: HomeLocation?,
     onUpdate: ((MapLayerConfig) -> MapLayerConfig) -> Unit,
-    onToggleDifficulty: (PisteDifficulty) -> Unit,
     onChangeHome: () -> Unit,
     onClearHome: () -> Unit
 ) {
@@ -1451,7 +1483,7 @@ private fun MapLayersFilterSheet(
         LayerToggleRow("Piste & Lift Names", config.showLabels) { checked ->
             onUpdate { it.copy(showLabels = checked) }
         }
-        LayerToggleRow("Live Status Indicators (Green/Red)", config.showStatusColors) { checked ->
+        LayerToggleRow("Closed Status (Dashed + No-Entry)", config.showStatusColors) { checked ->
             onUpdate { it.copy(showStatusColors = checked) }
         }
         LayerToggleRow("Hide Closed Runs & Lifts", config.hideClosed) { checked ->
@@ -1470,7 +1502,9 @@ private fun MapLayersFilterSheet(
         HorizontalDivider()
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -1485,37 +1519,6 @@ private fun MapLayersFilterSheet(
             TextButton(onClick = onChangeHome) { Text(if (homeLocation != null) "Change" else "Set") }
             if (homeLocation != null) {
                 TextButton(onClick = onClearHome) { Text("Clear", color = Color(0xFFEF4444)) }
-            }
-        }
-
-        HorizontalDivider()
-        Text("Visible Piste Difficulties", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            listOf(
-                PisteDifficulty.NOVICE to PisteGreen,
-                PisteDifficulty.EASY to PisteBlue,
-                PisteDifficulty.INTERMEDIATE to PisteRed,
-                PisteDifficulty.ADVANCED to PisteBlack,
-                PisteDifficulty.EXPERT to PisteBlack
-            ).forEach { (diff, color) ->
-                FilterChip(
-                    selected = diff in config.visibleDifficulties,
-                    onClick = { onToggleDifficulty(diff) },
-                    label = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(9.dp).background(color, CircleShape))
-                            Spacer(Modifier.width(5.dp))
-                            Text(diff.displayName)
-                        }
-                    }
-                )
             }
         }
     }

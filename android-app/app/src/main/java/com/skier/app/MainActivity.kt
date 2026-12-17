@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Map
@@ -37,6 +38,7 @@ import com.skier.app.ui.MapScreen
 import com.skier.app.ui.MapViewModel
 import com.skier.app.ui.ResortStatusScreen
 import com.skier.app.ui.SessionHistoryScreen
+import com.skier.app.ui.WeatherScreen
 import com.skier.app.ui.theme.SkiErTheme
 import kotlinx.coroutines.launch
 
@@ -119,6 +121,12 @@ private fun SkiErAppRoot(viewModel: MapViewModel = viewModel()) {
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
+                    icon = { Icon(Icons.Default.Cloud, contentDescription = "Weather") },
+                    label = { Text("Weather") }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 3,
+                    onClick = { selectedTab = 3 },
                     icon = { Icon(Icons.Default.History, contentDescription = "Sessions") },
                     label = { Text("Sessions") }
                 )
@@ -136,6 +144,7 @@ private fun SkiErAppRoot(viewModel: MapViewModel = viewModel()) {
                     viewModel = viewModel,
                     onJumpToMap = { selectedTab = 0 }
                 )
+                2 -> WeatherScreen(weatherRepository = app.weatherRepository)
                 else -> SessionHistoryScreen(
                     viewModel = viewModel,
                     installedVersion = updateManager.installedVersionName,

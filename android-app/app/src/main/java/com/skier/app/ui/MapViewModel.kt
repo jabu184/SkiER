@@ -43,14 +43,7 @@ data class MapLayerConfig(
     val showLifts: Boolean = true,
     val showPois: Boolean = true,
     val showTopoBase: Boolean = true,
-    val hideClosed: Boolean = false,
-    val visibleDifficulties: Set<PisteDifficulty> = setOf(
-        PisteDifficulty.NOVICE,
-        PisteDifficulty.EASY,
-        PisteDifficulty.INTERMEDIATE,
-        PisteDifficulty.ADVANCED,
-        PisteDifficulty.EXPERT
-    )
+    val hideClosed: Boolean = false
 )
 
 data class InspectedFeature(
@@ -103,7 +96,7 @@ data class MapUiState(
     val searchableFeatures: List<SearchableFeature> = emptyList(),
     val selectedStart: ResortLandmark? = null,
     val selectedDestination: ResortLandmark? = null,
-    val maxDifficulty: PisteDifficulty = PisteDifficulty.INTERMEDIATE,
+    val maxDifficulty: PisteDifficulty = PisteDifficulty.EXPERT,
     val activeRoute: RouteResult? = null,
     val activeCueIndex: Int = 0,
     val routeError: String? = null,
@@ -320,14 +313,6 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
 
     fun updateLayerConfig(transform: (MapLayerConfig) -> MapLayerConfig) {
         _uiState.update { it.copy(layerConfig = transform(it.layerConfig)) }
-    }
-
-    fun toggleDifficultyVisibility(diff: PisteDifficulty) {
-        _uiState.update { state ->
-            val current = state.layerConfig.visibleDifficulties
-            val updated = if (diff in current && current.size > 1) current - diff else current + diff
-            state.copy(layerConfig = state.layerConfig.copy(visibleDifficulties = updated))
-        }
     }
 
     fun inspectMapFeature(
