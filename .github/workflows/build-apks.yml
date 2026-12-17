@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -66,7 +66,18 @@ jobs:
 
       - name: Compile Android Phone & Wear OS Debug APKs
         run: |
-          gradle :android-app:app:assembleDebug :wear-app:app:assembleDebug --stacktrace
+          set -o pipefail
+          if ! gradle :android-app:app:assembleDebug :wear-app:app:assembleDebug --no-daemon --stacktrace 2>&1 | tee gradle_build.log; then
+            {
+              echo "### Gradle Build Failure Summary"
+              echo '```text'
+              grep -E "^(e: |FAILURE:|Caused by:|> |.*Execution failed)" gradle_build.log | head -n 80 || true
+              echo "--- LAST 40 LINES ---"
+              tail -n 40 gradle_build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Package APKs with clear filenames
         run: |
