@@ -56,10 +56,13 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Optional persistent debug keystore (for consistent Data Layer signing across runs)
-        if: ${{ secrets.DEBUG_KEYSTORE_B64 != '' }}
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
-          mkdir -p ~/.android
-          echo "${{ secrets.DEBUG_KEYSTORE_B64 }}" | base64 --decode > ~/.android/debug.keystore
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
+          fi
 
       - name: Compile Android Phone & Wear OS Debug APKs
         run: |
