@@ -20,20 +20,25 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.skier.app.ui.InAppUpdateDialog
 import com.skier.app.ui.MapScreen
 import com.skier.app.ui.MapViewModel
 import com.skier.app.ui.ResortStatusScreen
 import com.skier.app.ui.SessionHistoryScreen
 import com.skier.app.ui.theme.SkiErTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,7 +54,17 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun SkiErAppRoot(viewModel: MapViewModel = viewModel()) {
     val context = LocalContext.current
+    val app = context.applicationContext as SkiErApplication
+    val updateManager = app.appUpdateManager
+    val updateState by updateManager.state.collectAsStateWithLifecycle()
+    val coroutineScope = rememberCoroutineScope()
+
     var selectedTab by remember { mutableIntStateOf(0) }
+
+    // Silently check GitHub Releases on app launch (no-op when offline on the mountain)
+    LaunchedEffect(Unit) {
+        updateManager.checkForUpdates(silent = true)
+    }
 
     var hasLocationPermission by remember {
         mutableStateOf(
@@ -109,8 +124,26 @@ private fun SkiErAppRoot(viewModel: MapViewModel = viewModel()) {
                     onRequestLocationPermission = requestPermissions
                 )
                 1 -> ResortStatusScreen(viewModel = viewModel)
-                else -> SessionHistoryScreen(viewModel = viewModel)
+                else -> SessionHistoryScreen(
+                    viewModel = viewModel,
+                    installedVersion = updateManager.installedVersionName,
+                    onCheckForUpdates = {
+                        coroutineScope.launch {
+                            updateManager.checkForUpdates(silent = false)
+                        }
+                    }
+                )
             }
         }
     }
+
+    InAppUpdateDialog(
+        state = updateState,
+        updateManager = updateManager,
+        onStartDownload = { release ->
+            coroutineScope.launch {
+                updateManager.downloadAndInstall(release)
+            }
+        }
+    )
 }

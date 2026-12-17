@@ -13,8 +13,8 @@ android {
         applicationId = "com.skier.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = (project.findProperty("skierVersionCode") as String?)?.toIntOrNull() ?: 1
+        versionName = (project.findProperty("skierVersionName") as String?) ?: "0.1.0"
     }
 
     buildTypes {

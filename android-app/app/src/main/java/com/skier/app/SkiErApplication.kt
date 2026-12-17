@@ -4,6 +4,7 @@ import android.app.Application
 import com.skier.app.data.db.SkiDatabase
 import com.skier.app.routing.NavGraphRepository
 import com.skier.app.routing.ResortStatusRepository
+import com.skier.app.update.AppUpdateManager
 import com.skier.app.wear.WearSyncManager
 import org.maplibre.android.MapLibre
 
@@ -21,6 +22,9 @@ class SkiErApplication : Application() {
     lateinit var wearSyncManager: WearSyncManager
         private set
 
+    lateinit var appUpdateManager: AppUpdateManager
+        private set
+
     override fun onCreate() {
         super.onCreate()
         MapLibre.getInstance(this)
@@ -28,5 +32,6 @@ class SkiErApplication : Application() {
         navGraphRepository = NavGraphRepository(this)
         resortStatusRepository = ResortStatusRepository(this)
         wearSyncManager = WearSyncManager(this)
+        appUpdateManager = AppUpdateManager(this)
     }
 }

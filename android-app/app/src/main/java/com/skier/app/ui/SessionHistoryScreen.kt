@@ -16,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,7 +45,11 @@ import kotlin.math.roundToInt
  * Slopes / Glidr-inspired season stats summary + expandable run-by-run / lift timeline.
  */
 @Composable
-fun SessionHistoryScreen(viewModel: MapViewModel) {
+fun SessionHistoryScreen(
+    viewModel: MapViewModel,
+    installedVersion: String = "0.1.0",
+    onCheckForUpdates: () -> Unit = {}
+) {
     val sessions by viewModel.sessions.collectAsStateWithLifecycle(initialValue = emptyList())
     var expandedSessionId by remember { mutableStateOf<Long?>(null) }
 
@@ -59,7 +64,16 @@ fun SessionHistoryScreen(viewModel: MapViewModel) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Season Stats & Sessions", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Season Stats", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            OutlinedButton(onClick = onCheckForUpdates) {
+                Text("v$installedVersion • Check Update", style = MaterialTheme.typography.labelSmall)
+            }
+        }
 
         // Season overview banner (Slopes-style KPI card)
         Card(
