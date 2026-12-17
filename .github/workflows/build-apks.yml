@@ -58,17 +58,18 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
-      - name: Optional persistent debug keystore (for seamless in-app & Data Layer updates)
+      - name: Load persistent debug keystore (for seamless in-app & Data Layer updates)
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
           if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            echo "$DEBUG_KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > ci-debug.keystore
             mkdir -p ~/.android
-            echo "$DEBUG_KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > ~/.android/debug.keystore
-            keytool -list -keystore ~/.android/debug.keystore -storepass android >/dev/null
-            echo "Loaded persistent debug.keystore from DEBUG_KEYSTORE_B64 secret."
+            cp ci-debug.keystore ~/.android/debug.keystore
+            keytool -list -keystore ci-debug.keystore -storepass android >/dev/null
+            echo "Loaded persistent ci-debug.keystore from DEBUG_KEYSTORE_B64 secret."
           else
-            echo "No DEBUG_KEYSTORE_B64 secret set; AGP will use an ephemeral debug keystore."
+            echo "::warning::DEBUG_KEYSTORE_B64 secret is NOT set — APK will use a random ephemeral debug key, so in-app updates will fail with 'App not installed' until DEBUG_KEYSTORE_B64 is added in Repo Settings -> Secrets -> Actions."
           fi
 
       - name: Compile Android Phone & Wear OS Debug APKs
