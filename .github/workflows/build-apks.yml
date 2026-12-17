@@ -68,6 +68,9 @@ jobs:
         run: |
           set -o pipefail
           if ! gradle :android-app:app:assembleDebug :wear-app:app:assembleDebug --no-daemon --stacktrace 2>&1 | tee gradle_build.log; then
+            grep -E "^(e: |> |Caused by:|FAILURE:|.*Execution failed)" gradle_build.log | head -n 10 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
             {
               echo "### Gradle Build Failure Summary"
               echo '```text'
