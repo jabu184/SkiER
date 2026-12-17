@@ -1,0 +1,21 @@
+# Python
+data-pipeline/output/.cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Android / Gradle
+.gradle/
+build/
+*/build/
+*/*/build/
+local.properties
+.idea/
+*.iml
+*.keystore
+*.jks
+*.apk
+*.aab
+.DS_Store
+Thumbs.db

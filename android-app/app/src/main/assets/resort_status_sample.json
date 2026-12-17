@@ -1,0 +1,3743 @@
+{
+  "resort_id": "val_thorens_orelle",
+  "resort_name": "Val Thorens / Orelle (Les 3 Vallées)",
+  "updated_at_iso": "2026-12-17T10:32:55Z",
+  "source": "sample_override",
+  "lifts": [
+    {
+      "name": "3 Vallées",
+      "osm_id": 22868335,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Becca",
+      "osm_id": 23454749,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Bettex",
+      "osm_id": 368612819,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Boismint",
+      "osm_id": 22463109,
+      "lift_type": "chair_lift",
+      "status": "CLOSED",
+      "opening_hours": "09:00-16:45",
+      "note": "High wind at summit"
+    },
+    {
+      "name": "Bouchet",
+      "osm_id": 22516301,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Bouquetin",
+      "osm_id": 23454756,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Bruyères",
+      "osm_id": 763936849,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Bruyères 1",
+      "osm_id": 1231052414,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Bruyères 2",
+      "osm_id": 23454754,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Cairn",
+      "osm_id": 22467490,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Campagnols",
+      "osm_id": 99075769,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Caron",
+      "osm_id": 22462907,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Cascades",
+      "osm_id": 22461970,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Castor Pollux",
+      "osm_id": 28242947,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Châtelet",
+      "osm_id": 29422053,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Cime Caron",
+      "osm_id": 22462908,
+      "lift_type": "cable_car",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Croisette",
+      "osm_id": 29419493,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Côte Brune",
+      "osm_id": 141917124,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Deux Lacs",
+      "osm_id": 1327301141,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Doron",
+      "osm_id": 23454949,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Face Nord",
+      "osm_id": 1312521457,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Funitel 3 Vallées",
+      "osm_id": 22516365,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Funitel Péclet",
+      "osm_id": 673676786,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Grand Fond",
+      "osm_id": 22516296,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Granges",
+      "osm_id": 23454757,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Jardin d'Enfants",
+      "osm_id": 104588244,
+      "lift_type": "platter",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Lac Blanc",
+      "osm_id": 473347182,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Lift 100063942",
+      "osm_id": 100063942,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Lift 1155842773",
+      "osm_id": 1155842773,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Lift 1155842774",
+      "osm_id": 1155842774,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Lift 1453597075",
+      "osm_id": 1453597075,
+      "lift_type": "yes",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Lift 473347179",
+      "osm_id": 473347179,
+      "lift_type": "platter",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Marmottons",
+      "osm_id": 1349553275,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Masse",
+      "osm_id": 22516258,
+      "lift_type": "platter",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Menuires",
+      "osm_id": 23454950,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Mont Vallon",
+      "osm_id": 23454755,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Mont de la Chambre",
+      "osm_id": 23454748,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Moraine",
+      "osm_id": 22516363,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Moutière",
+      "osm_id": 22516290,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Mures Rouges",
+      "osm_id": 47266027,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Musaraigne",
+      "osm_id": 99075748,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Pelvoux",
+      "osm_id": 763937301,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Peyron",
+      "osm_id": 22516300,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Pionniers",
+      "osm_id": 24281318,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plan de l'Eau",
+      "osm_id": 31091698,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plan des Mains",
+      "osm_id": 23454752,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plans",
+      "osm_id": 98939351,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plateau 1",
+      "osm_id": 321230486,
+      "lift_type": "platter",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plateau 2",
+      "osm_id": 22516362,
+      "lift_type": "platter",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plattieres",
+      "osm_id": 326284667,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Plein Sud",
+      "osm_id": 22516364,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Pointe de la Masse",
+      "osm_id": 844436979,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Portette",
+      "osm_id": 22462906,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Preyerand",
+      "osm_id": 53513552,
+      "lift_type": "cable_car",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Reberty",
+      "osm_id": 46721336,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Roc 1",
+      "osm_id": 22463141,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Roc 2",
+      "osm_id": 23454751,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Rosaël",
+      "osm_id": 22516299,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Stade",
+      "osm_id": 30892133,
+      "lift_type": "platter",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Sunny Express",
+      "osm_id": 46721333,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "TPS VCS",
+      "osm_id": 1168275374,
+      "lift_type": "magic_carpet",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Thorens",
+      "osm_id": 142814385,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Tortollet",
+      "osm_id": 22463110,
+      "lift_type": "chair_lift",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Télécabine d'Orelle",
+      "osm_id": 1222284606,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    },
+    {
+      "name": "Télécabine d'Orelle-Caron",
+      "osm_id": 764630868,
+      "lift_type": "gondola",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "note": "Normal operations"
+    }
+  ],
+  "pistes": [
+    {
+      "name": "2 Combes",
+      "osm_id": 24281315,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "3 Marches",
+      "osm_id": 23454948,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "4 Vents",
+      "osm_id": 29419570,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Access UCPA",
+      "osm_id": 202995145,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Accès UCPA",
+      "osm_id": 329967630,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Adrien Théaux",
+      "osm_id": 473347168,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Aiglon",
+      "osm_id": 46723626,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Allamands",
+      "osm_id": 44421161,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Allée",
+      "osm_id": 31091705,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Alouette",
+      "osm_id": 1468545130,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Alpage",
+      "osm_id": 92165420,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Altiport",
+      "osm_id": 23455206,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Ardoises",
+      "osm_id": 107192851,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Armoise",
+      "osm_id": 654449476,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Arolles",
+      "osm_id": 103079567,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Asters",
+      "osm_id": 142814386,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "BK Park",
+      "osm_id": 48415178,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Becca",
+      "osm_id": 44421153,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bettex",
+      "osm_id": 48413565,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Blanchot",
+      "osm_id": 47829378,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bleuets",
+      "osm_id": 1425944948,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boardercross",
+      "osm_id": 1435092771,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boismint",
+      "osm_id": 104703255,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bouchet",
+      "osm_id": 37570096,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bouchet - Lory",
+      "osm_id": 330430165,
+      "difficulty": "expert",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard 2 Ours",
+      "osm_id": 1032625967,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard Boismint",
+      "osm_id": 104703252,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard Cumin",
+      "osm_id": 47129676,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard Goitschel",
+      "osm_id": 22868336,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard Gury",
+      "osm_id": 108047545,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard Lauzes",
+      "osm_id": 1044470312,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard Rosaël",
+      "osm_id": 1013509788,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard de la Becca",
+      "osm_id": 31091708,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard de la Lance",
+      "osm_id": 44421157,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard de la Masse",
+      "osm_id": 31092329,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard de la Tête",
+      "osm_id": 108020385,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard des Echauds",
+      "osm_id": 734897956,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard des Girauds",
+      "osm_id": 105225866,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard du Doron",
+      "osm_id": 1027697135,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard du France",
+      "osm_id": 24815448,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard du Lac",
+      "osm_id": 53785119,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard du Sunny",
+      "osm_id": 31091706,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boulevard du Téléphérique",
+      "osm_id": 37570100,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bouquetin",
+      "osm_id": 104574422,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bouvreuil bleu",
+      "osm_id": 23454760,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bouvreuil rouge",
+      "osm_id": 47828890,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Boyes",
+      "osm_id": 44421154,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Bruyères",
+      "osm_id": 720878194,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Béranger",
+      "osm_id": 141937271,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Cairn",
+      "osm_id": 46712431,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Campagnol",
+      "osm_id": 23454762,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Campagnols",
+      "osm_id": 107175851,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Caron-Lac du Lou",
+      "osm_id": 1373159991,
+      "difficulty": "expert",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Cascades",
+      "osm_id": 108031868,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Chalets",
+      "osm_id": 27587219,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Chamois",
+      "osm_id": 98820127,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Chardons",
+      "osm_id": 24877805,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Chasse",
+      "osm_id": 398259278,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Chemin des Vallons",
+      "osm_id": 92727722,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Chocard",
+      "osm_id": 142814383,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Christine",
+      "osm_id": 101179510,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Cime",
+      "osm_id": 1031030332,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Col de l'Audzin",
+      "osm_id": 100078281,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Combe de Caron",
+      "osm_id": 661214845,
+      "difficulty": "advanced",
+      "status": "CLOSED",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Avalanche control"
+    },
+    {
+      "name": "Combe de Rosaël",
+      "osm_id": 22868720,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Combe de Thorens",
+      "osm_id": 99075767,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Combe du Vallon",
+      "osm_id": 23455210,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Combes",
+      "osm_id": 108020398,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Coraïa",
+      "osm_id": 1051000702,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Corniche",
+      "osm_id": 551341184,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Cristaux",
+      "osm_id": 22868647,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Croissant",
+      "osm_id": 473347175,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Crêtes",
+      "osm_id": 682295510,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Côte Brulée",
+      "osm_id": 31091707,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Dalles",
+      "osm_id": 104720148,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Dame Blanche",
+      "osm_id": 31092328,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "David Douillet Bas",
+      "osm_id": 100063940,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "David Douillet Haut",
+      "osm_id": 30270652,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Easy Way Lac de la Chambre",
+      "osm_id": 267289224,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Enverses",
+      "osm_id": 232642666,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Espace Junior",
+      "osm_id": 103005176,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Face Nord",
+      "osm_id": 1381259356,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Falaise",
+      "osm_id": 31091694,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Flocon",
+      "osm_id": 107192847,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Fond",
+      "osm_id": 24877509,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Fontanettes",
+      "osm_id": 46721339,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Friendly Natural Park",
+      "osm_id": 762971674,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Fréderic Covili",
+      "osm_id": 104708856,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Fun Slope",
+      "osm_id": 1463898592,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Fémaz",
+      "osm_id": 1464103870,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Gaston",
+      "osm_id": 92165417,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Gentiane",
+      "osm_id": 23455204,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Gentianes",
+      "osm_id": 37570098,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Goitschel",
+      "osm_id": 22868637,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Grand Lac",
+      "osm_id": 23454946,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Gros Tougne",
+      "osm_id": 615607863,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Génépi",
+      "osm_id": 29419038,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Haute Combe",
+      "osm_id": 27587133,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Hermine",
+      "osm_id": 37570107,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Ibex",
+      "osm_id": 1136926871,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Itinéraire du Mont Vallon",
+      "osm_id": 339992982,
+      "difficulty": "expert",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Jn'bee",
+      "osm_id": 1435092776,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "La Val Tho",
+      "osm_id": 28243012,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "La Voie de la boucle",
+      "osm_id": 661532372,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "La croix d'Antide",
+      "osm_id": 198955329,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lac Blanc",
+      "osm_id": 141937481,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lac Noir",
+      "osm_id": 104709877,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lac de la Chambre",
+      "osm_id": 23454947,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lac des Combes",
+      "osm_id": 31091704,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lagopede",
+      "osm_id": 99075771,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Le Lac de Lou par la Masse",
+      "osm_id": 47370329,
+      "difficulty": "expert",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Les Enverses",
+      "osm_id": 29419490,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Les Grandes Combes",
+      "osm_id": 143579507,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Les Ours",
+      "osm_id": 1579709207,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Les Plans",
+      "osm_id": 267289220,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Liberty Ride",
+      "osm_id": 762971678,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Linotte",
+      "osm_id": 37570106,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Longet",
+      "osm_id": 24815736,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lory",
+      "osm_id": 387884359,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Lou",
+      "osm_id": 1442558422,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Léo Lacroix",
+      "osm_id": 104713812,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Masse",
+      "osm_id": 580239683,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Mauriennaise",
+      "osm_id": 99075761,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Menuires",
+      "osm_id": 29453572,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Mont de la Chambre",
+      "osm_id": 104717498,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Montagnette",
+      "osm_id": 398614644,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Moraine",
+      "osm_id": 22868643,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Mouflon",
+      "osm_id": 23454759,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Mur Rouge",
+      "osm_id": 46721334,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Mures Rouges",
+      "osm_id": 47266028,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Musaraigne",
+      "osm_id": 99075720,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Médaille",
+      "osm_id": 27588505,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Niverolles",
+      "osm_id": 24877497,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Néves",
+      "osm_id": 1210651921,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Ours",
+      "osm_id": 47137537,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Paturages",
+      "osm_id": 30270655,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Petits Creux",
+      "osm_id": 83523618,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Peyron",
+      "osm_id": 29419036,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 100063941",
+      "osm_id": 100063941,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 100078282",
+      "osm_id": 100078282,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 102013105",
+      "osm_id": 102013105,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 102013110",
+      "osm_id": 102013110,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 102021506",
+      "osm_id": 102021506,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1024034292",
+      "osm_id": 1024034292,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1027697136",
+      "osm_id": 1027697136,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1031997572",
+      "osm_id": 1031997572,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1031997574",
+      "osm_id": 1031997574,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1044470311",
+      "osm_id": 1044470311,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1044470313",
+      "osm_id": 1044470313,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1044470314",
+      "osm_id": 1044470314,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1044470316",
+      "osm_id": 1044470316,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 104568909",
+      "osm_id": 104568909,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 104703253",
+      "osm_id": 104703253,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 104707993",
+      "osm_id": 104707993,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 105332066",
+      "osm_id": 105332066,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 107194914",
+      "osm_id": 107194914,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 107201704",
+      "osm_id": 107201704,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 107201706",
+      "osm_id": 107201706,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 107201707",
+      "osm_id": 107201707,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 107201710",
+      "osm_id": 107201710,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 107201711",
+      "osm_id": 107201711,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 108020383",
+      "osm_id": 108020383,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 108020384",
+      "osm_id": 108020384,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 108020396",
+      "osm_id": 108020396,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 108818652",
+      "osm_id": 108818652,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 108818655",
+      "osm_id": 108818655,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1118481226",
+      "osm_id": 1118481226,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1136505282",
+      "osm_id": 1136505282,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1156344500",
+      "osm_id": 1156344500,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1168275375",
+      "osm_id": 1168275375,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1190167563",
+      "osm_id": 1190167563,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1352503899",
+      "osm_id": 1352503899,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1352503900",
+      "osm_id": 1352503900,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1352503901",
+      "osm_id": 1352503901,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1352503902",
+      "osm_id": 1352503902,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1352935099",
+      "osm_id": 1352935099,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 140643126",
+      "osm_id": 140643126,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 142388485",
+      "osm_id": 142388485,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 142388496",
+      "osm_id": 142388496,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 142814387",
+      "osm_id": 142814387,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 142814388",
+      "osm_id": 142814388,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1435092774",
+      "osm_id": 1435092774,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1435092775",
+      "osm_id": 1435092775,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1435300389",
+      "osm_id": 1435300389,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1436133697",
+      "osm_id": 1436133697,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 143860747",
+      "osm_id": 143860747,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 144119096",
+      "osm_id": 144119096,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1462063603",
+      "osm_id": 1462063603,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1463898594",
+      "osm_id": 1463898594,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1464116207",
+      "osm_id": 1464116207,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1464116208",
+      "osm_id": 1464116208,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1468512015",
+      "osm_id": 1468512015,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470056672",
+      "osm_id": 1470056672,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470056673",
+      "osm_id": 1470056673,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470056675",
+      "osm_id": 1470056675,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470371176",
+      "osm_id": 1470371176,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470371177",
+      "osm_id": 1470371177,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470371179",
+      "osm_id": 1470371179,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1470914608",
+      "osm_id": 1470914608,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1472007460",
+      "osm_id": 1472007460,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1472007462",
+      "osm_id": 1472007462,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1498208682",
+      "osm_id": 1498208682,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1550497831",
+      "osm_id": 1550497831,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 1550500670",
+      "osm_id": 1550500670,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 198636918",
+      "osm_id": 198636918,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 198955327",
+      "osm_id": 198955327,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 199196373",
+      "osm_id": 199196373,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 199526174",
+      "osm_id": 199526174,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 200328144",
+      "osm_id": 200328144,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 200982656",
+      "osm_id": 200982656,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 200982659",
+      "osm_id": 200982659,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 201295567",
+      "osm_id": 201295567,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 201295568",
+      "osm_id": 201295568,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 23454764",
+      "osm_id": 23454764,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 24281316",
+      "osm_id": 24281316,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 24815738",
+      "osm_id": 24815738,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 267121942",
+      "osm_id": 267121942,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 267289227",
+      "osm_id": 267289227,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 267289228",
+      "osm_id": 267289228,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 267289230",
+      "osm_id": 267289230,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 267289233",
+      "osm_id": 267289233,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 28243033",
+      "osm_id": 28243033,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 30117032",
+      "osm_id": 30117032,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 30117362",
+      "osm_id": 30117362,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 30270656",
+      "osm_id": 30270656,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 30892136",
+      "osm_id": 30892136,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 30892139",
+      "osm_id": 30892139,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 31091692",
+      "osm_id": 31091692,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 31091695",
+      "osm_id": 31091695,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 31091703",
+      "osm_id": 31091703,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 31091709",
+      "osm_id": 31091709,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 31091710",
+      "osm_id": 31091710,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 321429138",
+      "osm_id": 321429138,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 321429139",
+      "osm_id": 321429139,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 328867566",
+      "osm_id": 328867566,
+      "difficulty": "expert",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 329559875",
+      "osm_id": 329559875,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 330150061",
+      "osm_id": 330150061,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 330150063",
+      "osm_id": 330150063,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 330285948",
+      "osm_id": 330285948,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 330285949",
+      "osm_id": 330285949,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 330285950",
+      "osm_id": 330285950,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 37570102",
+      "osm_id": 37570102,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 384843563",
+      "osm_id": 384843563,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 384843564",
+      "osm_id": 384843564,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 384843565",
+      "osm_id": 384843565,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 385564783",
+      "osm_id": 385564783,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 388893065",
+      "osm_id": 388893065,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 398259274",
+      "osm_id": 398259274,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 398259275",
+      "osm_id": 398259275,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 398614642",
+      "osm_id": 398614642,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421155",
+      "osm_id": 44421155,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421156",
+      "osm_id": 44421156,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421159",
+      "osm_id": 44421159,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421160",
+      "osm_id": 44421160,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421162",
+      "osm_id": 44421162,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421163",
+      "osm_id": 44421163,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421164",
+      "osm_id": 44421164,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 44421167",
+      "osm_id": 44421167,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 45182424",
+      "osm_id": 45182424,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 45182943",
+      "osm_id": 45182943,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 46723905",
+      "osm_id": 46723905,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47002758",
+      "osm_id": 47002758,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47077769",
+      "osm_id": 47077769,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47130377",
+      "osm_id": 47130377,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47266029",
+      "osm_id": 47266029,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47266031",
+      "osm_id": 47266031,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 473347177",
+      "osm_id": 473347177,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 473347180",
+      "osm_id": 473347180,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 473347181",
+      "osm_id": 473347181,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47586795",
+      "osm_id": 47586795,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47586797",
+      "osm_id": 47586797,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47586798",
+      "osm_id": 47586798,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47586799",
+      "osm_id": 47586799,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47829377",
+      "osm_id": 47829377,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47829379",
+      "osm_id": 47829379,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47829380",
+      "osm_id": 47829380,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 47906484",
+      "osm_id": 47906484,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 48036895",
+      "osm_id": 48036895,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 48413556",
+      "osm_id": 48413556,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 48415182",
+      "osm_id": 48415182,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 491586313",
+      "osm_id": 491586313,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 564223843",
+      "osm_id": 564223843,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 564354797",
+      "osm_id": 564354797,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 564354799",
+      "osm_id": 564354799,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 661035420",
+      "osm_id": 661035420,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 661035421",
+      "osm_id": 661035421,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 661035422",
+      "osm_id": 661035422,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 668525784",
+      "osm_id": 668525784,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 684013641",
+      "osm_id": 684013641,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 762976894",
+      "osm_id": 762976894,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 772018876",
+      "osm_id": 772018876,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92079024",
+      "osm_id": 92079024,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92079029",
+      "osm_id": 92079029,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92079038",
+      "osm_id": 92079038,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92165411",
+      "osm_id": 92165411,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92165421",
+      "osm_id": 92165421,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92284636",
+      "osm_id": 92284636,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 92455747",
+      "osm_id": 92455747,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 93072071",
+      "osm_id": 93072071,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 93072074",
+      "osm_id": 93072074,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 93072078",
+      "osm_id": 93072078,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 93072082",
+      "osm_id": 93072082,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 93487548",
+      "osm_id": 93487548,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 93896235",
+      "osm_id": 93896235,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 94216838",
+      "osm_id": 94216838,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 94216841",
+      "osm_id": 94216841,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 98820658",
+      "osm_id": 98820658,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 98820659",
+      "osm_id": 98820659,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 98939354",
+      "osm_id": 98939354,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 98946671",
+      "osm_id": 98946671,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99075749",
+      "osm_id": 99075749,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99075754",
+      "osm_id": 99075754,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99075759",
+      "osm_id": 99075759,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 995404005",
+      "osm_id": 995404005,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 995404006",
+      "osm_id": 995404006,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99918999",
+      "osm_id": 99918999,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99919003",
+      "osm_id": 99919003,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99919006",
+      "osm_id": 99919006,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste 99919020",
+      "osm_id": 99919020,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste de Rosaël",
+      "osm_id": 768861468,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Piste de la Cime Caron",
+      "osm_id": 1013509789,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Plan de l'Eau",
+      "osm_id": 100081405,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Plan du Bouquet",
+      "osm_id": 104717496,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Plan-Bouchet",
+      "osm_id": 1222284607,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Plans",
+      "osm_id": 71453752,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Plateau",
+      "osm_id": 27587011,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Plein Sud",
+      "osm_id": 28243007,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Pluviomètre",
+      "osm_id": 24281317,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Pont de la Chasse",
+      "osm_id": 398259280,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Portette",
+      "osm_id": 29419039,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Preyerand",
+      "osm_id": 48413551,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Pylones",
+      "osm_id": 47906482,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Retour Sud",
+      "osm_id": 100071336,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Rhodos",
+      "osm_id": 37570104,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Roc",
+      "osm_id": 102013114,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Rocher Noir",
+      "osm_id": 30270654,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Rochers",
+      "osm_id": 29419489,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Rossignol",
+      "osm_id": 29422054,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Sittelle",
+      "osm_id": 29422055,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Skicross Jean-Fred Chapuis",
+      "osm_id": 1137348805,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Stade Yannick Richard",
+      "osm_id": 102013106,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Tourbière",
+      "osm_id": 1349553276,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Traversée Deux Lacs",
+      "osm_id": 267121924,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Traversée de Montaulever",
+      "osm_id": 104717502,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Triton",
+      "osm_id": 339992974,
+      "difficulty": "advanced",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": false,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Trolles",
+      "osm_id": 29454310,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Tétras",
+      "osm_id": 107201705,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Tête Ronde",
+      "osm_id": 24815742,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Vallons",
+      "osm_id": 232642671,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Variante",
+      "osm_id": 24877499,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Venturon",
+      "osm_id": 141929037,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Violette",
+      "osm_id": 45181330,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Vires",
+      "osm_id": 107192846,
+      "difficulty": "intermediate",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Voie Lactée",
+      "osm_id": 100071337,
+      "difficulty": "novice",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Voie de la Boucle",
+      "osm_id": 47197720,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Voie de la boucle",
+      "osm_id": 661532377,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    },
+    {
+      "name": "Éterlou",
+      "osm_id": 99075755,
+      "difficulty": "easy",
+      "status": "OPEN",
+      "opening_hours": "09:00-16:45",
+      "groomed": true,
+      "note": "Groomed overnight"
+    }
+  ]
+}

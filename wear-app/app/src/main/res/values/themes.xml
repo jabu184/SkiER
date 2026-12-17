@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.SkiER.Wear" parent="@android:style/Theme.DeviceDefault" />
+</resources>
